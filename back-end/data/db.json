@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "usr-demo-001",
+      "firstName": "Alex",
+      "lastName": "Mercer",
+      "email": "demo@carhub.com",
+      "phone": "+15550109988",
+      "address": "742 Apex Boulevard, Beverly Hills, CA 90210",
+      "password": "Password123!",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "orders": [],
+  "customCars": []
+}
