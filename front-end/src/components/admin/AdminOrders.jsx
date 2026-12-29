@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { api } from '../../api';
+import { StatusDropdown } from './StatusDropdown';
 
 export function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -126,16 +127,11 @@ export function AdminOrders() {
                       {new Date(order.createdAt).toLocaleDateString()}
                     </td>
                     <td>
-                      <select
-                        className={`status-select ${order.status}`}
+                      <StatusDropdown
                         value={order.status}
                         disabled={updatingId === order.orderId}
-                        onChange={(e) => handleStatusChange(order.orderId, e.target.value)}
-                      >
-                        <option value="pending">Pending</option>
-                        <option value="completed">Completed</option>
-                        <option value="cancelled">Cancelled</option>
-                      </select>
+                        onChange={(newStatus) => handleStatusChange(order.orderId, newStatus)}
+                      />
                     </td>
                   </tr>
                 ))}
