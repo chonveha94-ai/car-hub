@@ -2,23 +2,35 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
+const { OAuth2Client } = require('google-auth-library');
 
-const { CARS, BRANDS } = require('./data/cars');
+const { BRANDS } = require('./data/cars');
 const { filterCars } = require('./utils/search');
+const { seedDatabase, isBcryptHash } = require('./utils/seed');
+const {
+  signToken,
+  requireAuth,
+  optionalAuth,
+  isAdminEmail
+} = require('./middleware/auth');
+
 const Car = require('./models/Car');
 const User = require('./models/User');
 const Order = require('./models/Order');
+const Page = require('./models/Page');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/carhub';
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+
+const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 
 app.use(cors());
 app.use(express.json());
-
-// In-memory session store (token -> userId)
-const sessions = new Map();
 
 function sanitizeUser(userDoc) {
   if (!userDoc) return null;
@@ -28,48 +40,7 @@ function sanitizeUser(userDoc) {
   return obj;
 }
 
-async function getAuthUser(req) {
-  const header = req.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  if (!token) return null;
-  const userId = sessions.get(token);
-  if (!userId) return null;
-  return User.findOne({ id: userId });
-}
-
-async function seedDatabase() {
-  // Seed demo user if not already present
-  const existingDemo = await User.findOne({ email: 'demo@carhub.com' });
-  if (!existingDemo) {
-    await User.create({
-      id: 'usr-demo-001',
-      firstName: 'Alex',
-      lastName: 'Mercer',
-      email: 'demo@carhub.com',
-      phone: '+15550109988',
-      address: '742 Apex Boulevard, Beverly Hills, CA 90210',
-      password: 'Password123!'
-    });
-    console.log('Seeded demo user: demo@carhub.com');
-  }
-
-  // Upsert all catalog cars from data/cars.js without duplicating or overwriting user listings
-  const ops = CARS.map((car) => ({
-    updateOne: {
-      filter: { id: car.id },
-      update: { $setOnInsert: { ...car, isCustomListing: false } },
-      upsert: true
-    }
-  }));
-  if (ops.length > 0) {
-    const res = await Car.bulkWrite(ops);
-    if (res.upsertedCount > 0) {
-      console.log(`Seeded ${res.upsertedCount} cars into MongoDB (carhub.cars)`);
-    }
-  }
-}
-
-// Health check (includes MongoDB status)
+// Health check
 app.get('/api/health', (req, res) => {
   const stateMap = { 0: 'disconnected', 1: 'connected', 2: 'connecting', 3: 'disconnecting' };
   res.json({
@@ -77,8 +48,24 @@ app.get('/api/health', (req, res) => {
     service: 'CAR-HUB API',
     database: stateMap[mongoose.connection.readyState] || 'unknown',
     dbName: mongoose.connection.name || null,
+    googleOAuthConfigured: Boolean(
+      GOOGLE_CLIENT_ID && GOOGLE_CLIENT_ID !== 'your_google_client_id_here'
+    ),
     timestamp: new Date().toISOString()
   });
+});
+
+// Mount protected Admin APIs (/api/admin/*)
+app.use('/api/admin', adminRoutes);
+
+// Public Storefront Info Pages
+app.get('/api/pages', async (req, res) => {
+  try {
+    const pages = await Page.find({ isPublished: true }).sort({ createdAt: 1 }).lean();
+    res.json({ pages });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to load pages.' });
+  }
 });
 
 // Brands
@@ -92,7 +79,6 @@ app.get('/api/cars', async (req, res) => {
     const { brand = 'All', q = '' } = req.query;
     const allCars = await Car.find().sort({ isCustomListing: -1, createdAt: -1 }).lean();
 
-    // Maintain menu brand order for catalog items while keeping new seller listings at the top
     const brandOrder = new Map(BRANDS.map((b, i) => [b, i]));
     allCars.sort((a, b) => {
       if (a.isCustomListing !== b.isCustomListing) return a.isCustomListing ? -1 : 1;
@@ -114,7 +100,7 @@ app.get('/api/cars', async (req, res) => {
   }
 });
 
-// GET /api/cars/:id — Single vehicle by custom id or MongoDB _id
+// GET /api/cars/:id
 app.get('/api/cars/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -131,7 +117,7 @@ app.get('/api/cars/:id', async (req, res) => {
   }
 });
 
-// POST /api/cars — Save a new car listing to MongoDB
+// POST /api/cars — Seller listing saved to MongoDB
 app.post('/api/cars', async (req, res) => {
   try {
     const {
@@ -212,20 +198,7 @@ app.post('/api/cars', async (req, res) => {
   }
 });
 
-// DELETE /api/cars/:id — Remove a vehicle listing by id
-app.delete('/api/cars/:id', async (req, res) => {
-  try {
-    const deleted = await Car.findOneAndDelete({ id: req.params.id });
-    if (!deleted) {
-      return res.status(404).json({ error: 'Vehicle not found' });
-    }
-    res.json({ message: 'Vehicle deleted', id: deleted.id });
-  } catch (err) {
-    res.status(500).json({ error: 'Failed to delete vehicle.', details: err.message });
-  }
-});
-
-// Auth: Register
+// Auth: Register (bcrypt hashed password + automatic role assignment)
 app.post('/api/auth/register', async (req, res) => {
   try {
     const {
@@ -269,6 +242,9 @@ app.post('/api/auth/register', async (req, res) => {
         .json({ error: 'An account with this email or phone number already exists.' });
     }
 
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const assignedRole = isAdminEmail(normalizedEmail) ? 'admin' : 'user';
+
     const newUser = await User.create({
       id: `usr-${crypto.randomUUID().slice(0, 8)}`,
       firstName: firstName.trim(),
@@ -276,7 +252,9 @@ app.post('/api/auth/register', async (req, res) => {
       email: normalizedEmail,
       phone: normalizedPhone,
       address: address.trim(),
-      password
+      password: hashedPassword,
+      role: assignedRole,
+      isVerified: assignedRole === 'admin'
     });
 
     return res.status(201).json({
@@ -288,7 +266,7 @@ app.post('/api/auth/register', async (req, res) => {
   }
 });
 
-// Auth: Login (supports Phone or Email)
+// Auth: Standard Login (Phone or Email + bcrypt password verification + JWT)
 app.post('/api/auth/login', async (req, res) => {
   try {
     const { identifier = '', password = '' } = req.body || {};
@@ -300,17 +278,36 @@ app.post('/api/auth/login', async (req, res) => {
     }
 
     const user = await User.findOne({
-      $or: [{ email: cleanEmail }, { phone: cleanPhone }],
-      password
+      $or: [{ email: cleanEmail }, { phone: cleanPhone }]
     });
 
-    if (!user) {
+    if (!user || !user.password) {
       return res.status(401).json({ error: 'Invalid Phone/Email or Password.' });
     }
 
-    const token = crypto.randomBytes(24).toString('hex');
-    sessions.set(token, user.id);
+    let validPassword = false;
+    if (isBcryptHash(user.password)) {
+      validPassword = await bcrypt.compare(password, user.password);
+    } else {
+      // Seamless fallback if a legacy unhashed user existed before bcrypt migration
+      validPassword = user.password === password;
+      if (validPassword) {
+        user.password = await bcrypt.hash(password, 10);
+      }
+    }
 
+    if (!validPassword) {
+      return res.status(401).json({ error: 'Invalid Phone/Email or Password.' });
+    }
+
+    // Ensure admin role is strictly enforced for ADMIN_EMAIL
+    const expectedRole = isAdminEmail(user.email) ? 'admin' : user.role || 'user';
+    if (user.role !== expectedRole) {
+      user.role = expectedRole;
+    }
+    await user.save();
+
+    const token = signToken(user);
     return res.json({
       token,
       user: sanitizeUser(user)
@@ -320,28 +317,98 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// Auth: Current session user
-app.get('/api/auth/me', async (req, res) => {
-  const user = await getAuthUser(req);
-  if (!user) {
-    return res.status(401).json({ error: 'Unauthorized' });
+// Auth: Google OAuth 2.0 ("Continue with Google")
+app.post('/api/auth/google', async (req, res) => {
+  try {
+    const { credential = '' } = req.body || {};
+    if (!credential) {
+      return res.status(400).json({ error: 'Missing Google ID token credential.' });
+    }
+
+    if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === 'your_google_client_id_here') {
+      return res.status(503).json({
+        error: 'Google OAuth is not configured yet. Please set GOOGLE_CLIENT_ID in back-end/.env.'
+      });
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: GOOGLE_CLIENT_ID
+    });
+    const payload = ticket.getPayload();
+    if (!payload || !payload.email) {
+      return res.status(401).json({ error: 'Invalid Google token payload.' });
+    }
+
+    const normalizedEmail = payload.email.trim().toLowerCase();
+    const googleId = payload.sub;
+    const avatar = payload.picture || '';
+    const firstName = payload.given_name || (payload.name ? payload.name.split(' ')[0] : 'Google');
+    const lastName =
+      payload.family_name ||
+      (payload.name && payload.name.includes(' ')
+        ? payload.name.split(' ').slice(1).join(' ')
+        : 'User');
+    const assignedRole = isAdminEmail(normalizedEmail) ? 'admin' : 'user';
+
+    let user = await User.findOne({ $or: [{ googleId }, { email: normalizedEmail }] });
+
+    if (!user) {
+      user = await User.create({
+        id: `usr-g-${crypto.randomUUID().slice(0, 8)}`,
+        firstName,
+        lastName,
+        email: normalizedEmail,
+        googleId,
+        avatar,
+        isVerified: true,
+        role: assignedRole
+      });
+    } else {
+      user.googleId = googleId;
+      if (avatar) user.avatar = avatar;
+      user.isVerified = true;
+      if (isAdminEmail(normalizedEmail)) {
+        user.role = 'admin';
+      }
+      await user.save();
+    }
+
+    const token = signToken(user);
+    return res.json({
+      token,
+      user: sanitizeUser(user)
+    });
+  } catch (err) {
+    return res.status(401).json({
+      error: 'Google sign-in verification failed.',
+      details: err.message
+    });
   }
-  return res.json({ user: sanitizeUser(user) });
 });
 
-// Auth: Security check / verify password
-app.post('/api/auth/verify-password', async (req, res) => {
-  const user = await getAuthUser(req);
-  if (!user) {
-    return res.status(401).json({ error: 'Unauthorized' });
-  }
+// Auth: Current session user
+app.get('/api/auth/me', requireAuth, (req, res) => {
+  return res.json({ user: sanitizeUser(req.user) });
+});
 
+// Auth: Security check / verify password (bcrypt)
+app.post('/api/auth/verify-password', requireAuth, async (req, res) => {
   const { password = '' } = req.body || {};
   if (!password) {
     return res.status(400).json({ error: 'Please enter a password to verify.' });
   }
+  if (!req.user.password) {
+    return res.json({
+      verified: false,
+      message: 'This account signed in with Google OAuth and has no local password.'
+    });
+  }
 
-  const matches = user.password === password;
+  const matches = isBcryptHash(req.user.password)
+    ? await bcrypt.compare(password, req.user.password)
+    : req.user.password === password;
+
   return res.json({
     verified: matches,
     message: matches
@@ -350,20 +417,15 @@ app.post('/api/auth/verify-password', async (req, res) => {
   });
 });
 
-// Auth: Logout
+// Auth: Logout (JWT stateless logout acknowledgment)
 app.post('/api/auth/logout', (req, res) => {
-  const header = req.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  if (token) {
-    sessions.delete(token);
-  }
   res.json({ message: 'Logged out successfully.' });
 });
 
 // Orders & Payment Checkout (persisted in MongoDB)
-app.post('/api/orders', async (req, res) => {
+app.post('/api/orders', optionalAuth, async (req, res) => {
   try {
-    const user = await getAuthUser(req);
+    const user = req.user;
     const { items = [], payment = {} } = req.body || {};
 
     if (!Array.isArray(items) || items.length === 0) {
@@ -382,28 +444,42 @@ app.post('/api/orders', async (req, res) => {
       return res.status(400).json({ error: 'Please complete all credit card payment fields.' });
     }
 
-    const ids = items.map((i) => i.id).filter(Boolean);
-    const verifiedItems = await Car.find({ id: { $in: ids } }).lean();
+    const quantityById = new Map();
+    for (const item of items) {
+      const carId = item.carId || item.id;
+      if (!carId) continue;
+      const qty = Math.max(1, Number(item.quantity) || 1);
+      quantityById.set(carId, (quantityById.get(carId) || 0) + qty);
+    }
 
-    if (verifiedItems.length === 0) {
+    const ids = [...quantityById.keys()];
+    const verifiedCars = await Car.find({ id: { $in: ids } }).lean();
+
+    if (verifiedCars.length === 0) {
       return res.status(400).json({ error: 'No valid vehicles found in order.' });
     }
 
-    const total = verifiedItems.reduce((sum, car) => sum + car.price, 0);
+    const orderItems = verifiedCars.map((c) => ({
+      carId: c.id,
+      carName: `${c.brand} ${c.model}`,
+      brand: c.brand,
+      model: c.model,
+      year: c.year,
+      price: c.price,
+      quantity: quantityById.get(c.id) || 1
+    }));
+
+    const totalAmount = orderItems.reduce((sum, it) => sum + it.price * it.quantity, 0);
+
     const order = await Order.create({
       orderId: `ORD-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
       userId: user ? user.id : 'guest',
-      customerName: user ? `${user.firstName} ${user.lastName}` : cardholderName.trim(),
-      items: verifiedItems.map((c) => ({
-        id: c.id,
-        brand: c.brand,
-        model: c.model,
-        year: c.year,
-        price: c.price
-      })),
-      total,
+      customerEmail: user ? user.email : '',
+      customerName: user ? `${user.firstName} ${user.lastName}`.trim() : cardholderName.trim(),
+      items: orderItems,
+      totalAmount,
       paymentMethod: `${cardType} •••• ${digits.slice(-4)}`,
-      status: 'Confirmed'
+      status: 'completed'
     });
 
     return res.status(201).json({

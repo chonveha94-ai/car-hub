@@ -30,11 +30,12 @@ async function request(path, options = {}, staticFallbackFn = null) {
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    // If no backend is present (HTML 404 or proxy 500/502/504 without JSON), fall back cleanly if allowed
     if (!data && (res.status === 404 || res.status >= 500) && staticFallbackFn) {
       return staticFallbackFn();
     }
-    throw new Error((data && data.error) || 'Request failed');
+    const err = new Error((data && data.error) || 'Request failed');
+    err.status = res.status;
+    throw err;
   }
   return data || {};
 }
@@ -53,6 +54,12 @@ export const api = {
       { method: 'POST', body: JSON.stringify({ identifier, password }) },
       () => staticBackend.login(identifier, password)
     );
+  },
+  googleLogin(credential) {
+    return request('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential })
+    });
   },
   me() {
     return request('/auth/me', {}, () => staticBackend.me());
@@ -89,5 +96,69 @@ export const api = {
       { method: 'POST', body: JSON.stringify(payload) },
       () => staticBackend.createOrder(payload)
     );
+  },
+  getPages() {
+    return request('/pages', {}, async () => ({ pages: [] }));
+  },
+
+  // Protected Admin Back-end APIs (/api/admin/*)
+  admin: {
+    getAnalytics({ year, month, weekStart } = {}) {
+      const params = new URLSearchParams();
+      if (year) params.set('year', String(year));
+      if (month) params.set('month', String(month));
+      if (weekStart) params.set('weekStart', weekStart);
+      return request(`/admin/analytics?${params.toString()}`);
+    },
+    getCars() {
+      return request('/admin/cars');
+    },
+    createCar(payload) {
+      return request('/admin/cars', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+    },
+    updateCar(id, payload) {
+      return request(`/admin/cars/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+      });
+    },
+    deleteCar(id) {
+      return request(`/admin/cars/${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+      });
+    },
+    getOrders(status = '') {
+      const q = status ? `?status=${encodeURIComponent(status)}` : '';
+      return request(`/admin/orders${q}`);
+    },
+    updateOrderStatus(orderId, status) {
+      return request(`/admin/orders/${encodeURIComponent(orderId)}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status })
+      });
+    },
+    getPages() {
+      return request('/admin/pages');
+    },
+    createPage(payload) {
+      return request('/admin/pages', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+    },
+    updatePage(id, payload) {
+      return request(`/admin/pages/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+      });
+    },
+    deletePage(id) {
+      return request(`/admin/pages/${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+      });
+    }
   }
 };

@@ -7,7 +7,8 @@ import {
   X,
   ShoppingBag,
   Tag,
-  Compass
+  Compass,
+  ShieldCheck
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -21,7 +22,9 @@ export function TopNavBar({
   onToggleSearch,
   searchQuery,
   onSearchChange,
-  onOpenSettings
+  onOpenSettings,
+  isAdmin = false,
+  onOpenAdmin
 }) {
   const scrollRef = useRef(null);
 
@@ -75,8 +78,21 @@ export function TopNavBar({
           </button>
         </nav>
 
-        {/* Fixed / Non-Scrolling Action Buttons (Search & Setting) */}
+        {/* Fixed / Non-Scrolling Action Buttons (Admin if admin, Search & Setting) */}
         <div className="nav-fixed-actions">
+          {isAdmin && onOpenAdmin && (
+            <button
+              type="button"
+              className="action-icon-btn admin-shortcut-btn"
+              onClick={onOpenAdmin}
+              aria-label="Admin Dashboard"
+              title="Open Admin Dashboard"
+            >
+              <ShieldCheck size={17} />
+              <span className="action-btn-label">Admin</span>
+            </button>
+          )}
+
           <button
             type="button"
             className={`action-icon-btn ${searchOpen ? 'active' : ''}`}

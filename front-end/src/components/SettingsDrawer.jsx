@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { X, User, Shield, Sun, Moon, LogOut, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  X,
+  User,
+  Shield,
+  Sun,
+  Moon,
+  LogOut,
+  CheckCircle2,
+  AlertCircle,
+  ShieldCheck
+} from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { api } from '../api';
 
@@ -9,7 +19,8 @@ export function SettingsDrawer({
   user,
   onLogout,
   activeTheme,
-  onApplyTheme
+  onApplyTheme,
+  onOpenAdmin
 }) {
   const [pendingTheme, setPendingTheme] = useState(activeTheme);
   const [checkPassword, setCheckPassword] = useState('');
@@ -74,16 +85,57 @@ export function SettingsDrawer({
             </h4>
             {user && (
               <div style={{ marginBottom: 12 }}>
-                <div className="account-info-row">
-                  <strong>
-                    {user.firstName} {user.lastName}
-                  </strong>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+                  {user.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt={user.firstName}
+                      style={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        border: '2px solid var(--gold)'
+                      }}
+                    />
+                  ) : null}
+                  <div>
+                    <div className="account-info-row" style={{ marginBottom: 2 }}>
+                      <strong>
+                        {user.firstName} {user.lastName}
+                      </strong>
+                    </div>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      {user.role === 'admin' && (
+                        <span className="role-pill admin">Admin</span>
+                      )}
+                      {user.isVerified && (
+                        <span className="role-pill verified">Verified</span>
+                      )}
+                    </div>
+                  </div>
                 </div>
                 <div className="account-info-row">Email: {user.email}</div>
-                <div className="account-info-row">Phone: {user.phone}</div>
-                <div className="account-info-row">Address: {user.address}</div>
+                {user.phone && <div className="account-info-row">Phone: {user.phone}</div>}
+                {user.address && <div className="account-info-row">Address: {user.address}</div>}
               </div>
             )}
+
+            {user?.role === 'admin' && onOpenAdmin && (
+              <button
+                type="button"
+                className="btn-secondary admin-shortcut-btn"
+                style={{ width: '100%', marginBottom: 8 }}
+                onClick={() => {
+                  onClose();
+                  onOpenAdmin();
+                }}
+              >
+                <ShieldCheck size={16} />
+                Open Admin Dashboard
+              </button>
+            )}
+
             <button
               type="button"
               className="btn-secondary"

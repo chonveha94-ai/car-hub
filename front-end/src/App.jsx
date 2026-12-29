@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { X, FileText } from 'lucide-react';
 import { api } from './api';
 import { AuthScreen } from './components/AuthScreen';
 import { TopNavBar } from './components/TopNavBar';
@@ -9,6 +11,7 @@ import { SettingsDrawer } from './components/SettingsDrawer';
 import { PaymentView } from './components/PaymentView';
 import { SellCarView } from './components/SellCarView';
 import { ExploreNewCarView } from './components/ExploreNewCarView';
+import { AdminDashboard } from './components/admin/AdminDashboard';
 
 const FALLBACK_BRANDS = [
   'All',
@@ -28,6 +31,7 @@ const FALLBACK_BRANDS = [
 ];
 
 export default function App() {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
 
@@ -45,8 +49,11 @@ export default function App() {
 
   const [selectedCar, setSelectedCar] = useState(null);
   const [trayItems, setTrayItems] = useState([]);
-  const [checkoutItems, setCheckoutItems] = useState(null); // null = normal view, array = payment view
+  const [checkoutItems, setCheckoutItems] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const [infoPages, setInfoPages] = useState([]);
+  const [activeInfoPage, setActiveInfoPage] = useState(null);
 
   // Sync theme attribute on documentElement
   useEffect(() => {
@@ -72,7 +79,7 @@ export default function App() {
       .finally(() => setCheckingSession(false));
   }, []);
 
-  // Load brands once authenticated
+  // Load brands & published CMS info pages once authenticated
   useEffect(() => {
     if (!user) return;
     api
@@ -82,9 +89,12 @@ export default function App() {
           setBrands(res.brands);
         }
       })
-      .catch(() => {
-        setBrands(FALLBACK_BRANDS);
-      });
+      .catch(() => setBrands(FALLBACK_BRANDS));
+
+    api
+      .getPages()
+      .then((res) => setInfoPages(res.pages || []))
+      .catch(() => setInfoPages([]));
   }, [user]);
 
   // Load cars when brand or search query changes
@@ -109,6 +119,15 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [fetchCars]);
 
+  function handleLoginSuccess(loggedInUser) {
+    setUser(loggedInUser);
+    if (loggedInUser?.role === 'admin') {
+      navigate('/admin', { replace: true });
+    } else {
+      navigate('/', { replace: true });
+    }
+  }
+
   async function handleLogout() {
     try {
       await api.logout();
@@ -122,6 +141,7 @@ export default function App() {
     setTrayItems([]);
     setActiveTab('buy');
     setUser(null);
+    navigate('/', { replace: true });
   }
 
   function handleAddMore(car) {
@@ -178,10 +198,10 @@ export default function App() {
   }
 
   if (!user) {
-    return <AuthScreen onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />;
+    return <AuthScreen onLoginSuccess={handleLoginSuccess} theme={theme} />;
   }
 
-  return (
+  const storefrontView = (
     <div className="app-shell">
       <TopNavBar
         brands={brands}
@@ -202,6 +222,8 @@ export default function App() {
           if (activeTab === 'sell') setActiveTab('buy');
         }}
         onOpenSettings={() => setSettingsOpen(true)}
+        isAdmin={user.role === 'admin'}
+        onOpenAdmin={() => navigate('/admin')}
       />
 
       {checkoutItems ? (
@@ -276,6 +298,30 @@ export default function App() {
         </main>
       )}
 
+      {/* Storefront Footer displaying published CMS Info Pages */}
+      {infoPages.length > 0 && !checkoutItems && (
+        <footer className="storefront-footer">
+          <div className="storefront-footer-inner">
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
+              © {new Date().getFullYear()} CAR-HUB Apex Automotive
+            </span>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+              {infoPages.map((pg) => (
+                <button
+                  key={pg._id || pg.slug}
+                  type="button"
+                  className="btn-link"
+                  style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}
+                  onClick={() => setActiveInfoPage(pg)}
+                >
+                  {pg.title}
+                </button>
+              ))}
+            </div>
+          </div>
+        </footer>
+      )}
+
       {!checkoutItems && activeTab !== 'sell' && (
         <MiniCartDock
           items={trayItems}
@@ -298,7 +344,68 @@ export default function App() {
         onLogout={handleLogout}
         activeTheme={theme}
         onApplyTheme={(newTheme) => setTheme(newTheme)}
+        onOpenAdmin={() => navigate('/admin')}
       />
+
+      {/* Info Page Modal */}
+      {activeInfoPage && (
+        <div className="modal-overlay" onClick={() => setActiveInfoPage(null)}>
+          <div className="modal-card" style={{ maxWidth: 620, padding: 26 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <FileText size={20} color="var(--gold)" />
+                <div>
+                  <h2 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: '1.4rem' }}>
+                    {activeInfoPage.title}
+                  </h2>
+                  {activeInfoPage.subtitle && (
+                    <div style={{ fontSize: '0.85rem', color: 'var(--gold)', fontWeight: 600, marginTop: 3 }}>
+                      {activeInfoPage.subtitle}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="action-icon-btn"
+                style={{ padding: '0 8px', height: 34 }}
+                onClick={() => setActiveInfoPage(null)}
+              >
+                <X size={17} />
+              </button>
+            </div>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
+              {activeInfoPage.content}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
+  );
+
+  return (
+    <Routes>
+      <Route
+        path="/admin/*"
+        element={
+          user.role === 'admin' ? (
+            <AdminDashboard
+              user={user}
+              theme={theme}
+              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              onViewStorefront={() => {
+                fetchCars();
+                api.getPages().then((res) => setInfoPages(res.pages || [])).catch(() => {});
+                navigate('/');
+              }}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Navigate to="/" replace />
+          )
+        }
+      />
+      <Route path="*" element={storefrontView} />
+    </Routes>
   );
 }
