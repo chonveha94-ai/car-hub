@@ -83,17 +83,27 @@ async function seedDemoUser() {
 }
 
 async function seedCars() {
-  const ops = CARS.map((car) => ({
-    updateOne: {
-      filter: { id: car.id },
-      update: { $setOnInsert: { ...car, isCustomListing: false } },
-      upsert: true
-    }
-  }));
+  // Upsert all catalog cars AND keep image/images synced for built-in catalog vehicles
+  // without overwriting admin-created custom listings
+  const ops = CARS.map((car) => {
+    const { image, images, ...rest } = car;
+    return {
+      updateOne: {
+        filter: { id: car.id },
+        update: {
+          $setOnInsert: { ...rest, isCustomListing: false },
+          $set: { image, images }
+        },
+        upsert: true
+      }
+    };
+  });
   if (ops.length > 0) {
     const res = await Car.bulkWrite(ops);
-    if (res.upsertedCount > 0) {
-      console.log(`Seeded ${res.upsertedCount} cars into MongoDB (carhub.cars)`);
+    if (res.upsertedCount > 0 || res.modifiedCount > 0) {
+      console.log(
+        `Synced catalog cars in MongoDB (inserted: ${res.upsertedCount}, photos updated: ${res.modifiedCount})`
+      );
     }
   }
 }
