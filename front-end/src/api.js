@@ -2,8 +2,9 @@ import { staticBackend } from './staticBackend';
 import { API_URL, HAS_REMOTE_API } from './config';
 
 const API_BASE = API_URL;
+const ALLOW_STATIC_FALLBACK = !HAS_REMOTE_API;
 const FORCE_STATIC =
-  !HAS_REMOTE_API &&
+  ALLOW_STATIC_FALLBACK &&
   (import.meta.env.VITE_STATIC_MODE === 'true' ||
     (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')));
 
@@ -26,16 +27,25 @@ async function request(path, options = {}, staticFallbackFn = null) {
       headers
     });
   } catch {
-    if (staticFallbackFn) return staticFallbackFn();
-    throw new Error('Cannot reach CAR-HUB back-end server. Make sure back-end is running on port 5000.');
+    if (ALLOW_STATIC_FALLBACK && staticFallbackFn) return staticFallbackFn();
+    throw new Error(
+      HAS_REMOTE_API
+        ? 'Unable to reach CAR-HUB live server (Render free tier may be waking up — please wait a few seconds and try again).'
+        : 'Cannot reach CAR-HUB back-end server. Make sure back-end is running on port 5000.'
+    );
   }
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    if (!data && (res.status === 404 || res.status >= 500) && staticFallbackFn) {
+    if (ALLOW_STATIC_FALLBACK && !data && (res.status === 404 || res.status >= 500) && staticFallbackFn) {
       return staticFallbackFn();
     }
-    const err = new Error((data && data.error) || 'Request failed');
+    const err = new Error(
+      (data && data.error) ||
+        (HAS_REMOTE_API && res.status >= 502
+          ? 'CAR-HUB server is waking up on Render. Please try again in a few seconds.'
+          : 'Request failed')
+    );
     err.status = res.status;
     throw err;
   }

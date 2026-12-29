@@ -1,13 +1,10 @@
 /**
  * CAR-HUB Front-End API Configuration
  *
- * Once your backend is deployed on Render, paste your live Render API URL below
- * (ending with `/api`), for example:
- *   export const RENDER_API_URL = 'https://car-hub-api.onrender.com/api';
- *
- * Or set `VITE_API_URL` in `front-end/.env` or GitHub Actions Repository Variables.
+ * Points GitHub Pages (and production builds) to the live Render back-end API.
+ * Can still be overridden via `VITE_API_URL` in `front-end/.env` or GitHub Actions Variables.
  */
-export const RENDER_API_URL = '';
+export const RENDER_API_URL = 'https://car-hub-api.onrender.com/api';
 
 const rawUrl = (import.meta.env.VITE_API_URL || RENDER_API_URL || '/api').trim();
 
