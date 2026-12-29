@@ -29,8 +29,42 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 
 const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 
-app.use(cors());
+const ALLOWED_ORIGINS = [
+  'https://chonveha94-ai.github.io',
+  ...(process.env.CORS_ORIGINS
+    ? process.env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
+    : [])
+];
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow non-browser tools (curl, Render health checks, Postman)
+      if (!origin) return callback(null, true);
+      // Allow any localhost / 127.0.0.1 origin for local development
+      if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+        return callback(null, true);
+      }
+      if (ALLOWED_ORIGINS.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+  })
+);
 app.use(express.json());
+
+// Root check for Render / cloud hosting
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'CAR-HUB API',
+    health: '/api/health'
+  });
+});
 
 function sanitizeUser(userDoc) {
   if (!userDoc) return null;
@@ -496,8 +530,8 @@ async function startServer() {
     await mongoose.connect(MONGODB_URI);
     console.log(`Connected to MongoDB: ${MONGODB_URI}`);
     await seedDatabase();
-    app.listen(PORT, () => {
-      console.log(`CAR-HUB backend running at http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`CAR-HUB backend running at http://0.0.0.0:${PORT}`);
     });
   } catch (err) {
     console.error('MongoDB connection failed:', err.message);

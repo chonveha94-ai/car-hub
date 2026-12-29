@@ -8,10 +8,15 @@ import './index.css';
 const googleClientId =
   import.meta.env.VITE_GOOGLE_CLIENT_ID || 'your_google_client_id_here';
 
+const routerBasename =
+  typeof window !== 'undefined' && window.location.pathname.startsWith('/car-hub')
+    ? '/car-hub'
+    : '';
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <GoogleOAuthProvider clientId={googleClientId}>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename}>
         <App />
       </BrowserRouter>
     </GoogleOAuthProvider>

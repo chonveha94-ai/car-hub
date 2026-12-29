@@ -1,9 +1,11 @@
 import { staticBackend } from './staticBackend';
+import { API_URL, HAS_REMOTE_API } from './config';
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const API_BASE = API_URL;
 const FORCE_STATIC =
-  import.meta.env.VITE_STATIC_MODE === 'true' ||
-  (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io'));
+  !HAS_REMOTE_API &&
+  (import.meta.env.VITE_STATIC_MODE === 'true' ||
+    (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')));
 
 async function request(path, options = {}, staticFallbackFn = null) {
   if (FORCE_STATIC && staticFallbackFn) {

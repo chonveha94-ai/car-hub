@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: car-hub-api
+    runtime: node
+    plan: free
+    rootDir: back-end
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: Chhorn.veha.94@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://chonveha94-ai.github.io
