@@ -1,9 +1,9 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { RotateCw } from 'lucide-react';
 import { getCarModelUrl } from '../utils/modelRegistry';
+import Interactive360Stage from './Interactive360Stage';
 
 const GlbModelViewer = lazy(() => import('./GlbModelViewer'));
-const ThreeCarShowroom = lazy(() => import('./ThreeCarShowroom'));
 
 export default function Car3DViewer({ car }) {
   const glbSrc = getCarModelUrl(car);
@@ -13,24 +13,22 @@ export default function Car3DViewer({ car }) {
     setGlbFailed(false);
   }, [car?.id, glbSrc]);
 
-  const useGlb = Boolean(glbSrc && !glbFailed);
-
-  return (
-    <Suspense
-      fallback={
-        <div className="viewer-3d-stage">
-          <div className="viewer-3d-loading">
-            <RotateCw size={24} className="spin" color="var(--gold)" />
-            <span>Loading {car?.brand} {car?.model} 3D Studio...</span>
+  if (glbSrc && !glbFailed) {
+    return (
+      <Suspense
+        fallback={
+          <div className="viewer-3d-stage viewer-3d-stage--bright">
+            <div className="viewer-3d-loading">
+              <RotateCw size={24} className="spin" color="var(--gold)" />
+              <span>Loading {car?.brand} {car?.model} 3D Model...</span>
+            </div>
           </div>
-        </div>
-      }
-    >
-      {useGlb ? (
+        }
+      >
         <GlbModelViewer car={car} glbSrc={glbSrc} onLoadError={() => setGlbFailed(true)} />
-      ) : (
-        <ThreeCarShowroom car={car} />
-      )}
-    </Suspense>
-  );
+      </Suspense>
+    );
+  }
+
+  return <Interactive360Stage car={car} />;
 }

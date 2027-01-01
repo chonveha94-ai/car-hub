@@ -35,7 +35,7 @@ export default function GlbModelViewer({ car, glbSrc, onLoadError }) {
   }, [glbSrc, car?.brand, car?.model, onLoadError]);
 
   return (
-    <div className="viewer-3d-stage">
+    <div className="viewer-3d-stage viewer-3d-stage--bright">
       <model-viewer
         ref={viewerRef}
         src={glbSrc}
@@ -46,8 +46,9 @@ export default function GlbModelViewer({ car, glbSrc, onLoadError }) {
         rotation-per-second="18deg"
         touch-action="pan-y"
         interaction-prompt="auto"
-        shadow-intensity="1"
-        exposure="1.05"
+        shadow-intensity="1.2"
+        shadow-softness="0.8"
+        exposure="1.4"
         environment-image="neutral"
         ar
         ar-modes="webxr scene-viewer quick-look"
@@ -72,7 +73,7 @@ export default function GlbModelViewer({ car, glbSrc, onLoadError }) {
       <div className="viewer-3d-hint">
         <Box size={13} color="var(--gold)" />
         <span>
-          {car.brand} {car.model} • Drag to rotate • Pinch or scroll to zoom
+          {car.brand} {car.model} 3D Model • Drag to rotate • Pinch or scroll to zoom
         </span>
       </div>
     </div>

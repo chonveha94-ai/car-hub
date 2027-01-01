@@ -465,11 +465,20 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
                   <Cpu size={18} color="var(--gold)" style={{ flexShrink: 0 }} />
                   <div>
                     <div className="spec-label">
-                      {hasExactGlb ? 'Interactive 360° GLB Studio' : 'Interactive 360° Three.js Studio'}
+                      {hasExactGlb ? 'Interactive 360° 3D GLB Studio' : 'Interactive Studio Inspector'}
                     </div>
                     <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 2 }}>
-                      Drag with mouse or finger to orbit around the <strong>{car.brand} {car.model}</strong>,
-                      pinch or scroll to zoom in on aero details, or use the Spin / Lights / Reset controls.
+                      {hasExactGlb ? (
+                        <>
+                          Drag with mouse or finger to orbit 360° around the real 3D{' '}
+                          <strong>{car.brand} {car.model}</strong>, pinch or scroll to zoom, or launch AR view.
+                        </>
+                      ) : (
+                        <>
+                          Drag across the <strong>{car.brand} {car.model}</strong> to tilt &amp; inspect exterior angles,
+                          or scroll / pinch / tap <strong>+/−</strong> to zoom up to 2.5× on real bodywork details.
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
