@@ -2381,29 +2381,22 @@ model-viewer.car-model-viewer:active {
   font-size: 0.73rem;
 }
 
-.viewer-3d-fallback-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.viewer-3d-demo-btn {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid rgba(245, 158, 11, 0.6);
-  background: rgba(245, 158, 11, 0.18);
+.car-3d-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(9, 11, 15, 0.82);
+  border: 1px solid rgba(245, 158, 11, 0.65);
   color: #fbbf24;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-}
-
-.viewer-3d-demo-btn:hover {
-  background: var(--gold);
-  color: #090b0f;
+  gap: 3px;
+  backdrop-filter: blur(6px);
 }
 
 .viewer-3d-photo-btn {

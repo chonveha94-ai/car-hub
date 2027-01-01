@@ -1,20 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import '@google/model-viewer';
-import { Box, Images, RotateCw, Sparkles } from 'lucide-react';
+import { Box, Images, RotateCw } from 'lucide-react';
 import { CarImage } from './CarImage';
-
-const BASE_URL = import.meta.env.BASE_URL || '/';
-const DEMO_GLB_URL = `${BASE_URL}models/458-speciale.glb`;
-
-export function getModelSlug(car) {
-  if (!car) return '';
-  return String(car.model || car.id || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
+import { getCarModelPaths } from '../utils/modelRegistry';
 
 async function verifyGlbExists(url) {
   try {
@@ -33,27 +21,19 @@ async function verifyGlbExists(url) {
 
 export default function Car3DViewer({ car, onSwitchToPhoto }) {
   const viewerRef = useRef(null);
-  const [status, setStatus] = useState('checking'); // 'checking' | 'ready' | 'fallback'
+  const [status, setStatus] = useState('checking'); // 'checking' | 'ready' | 'missing'
   const [glbSrc, setGlbSrc] = useState('');
-  const [isDemoModel, setIsDemoModel] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
 
-  const modelSlug = getModelSlug(car);
-  const primaryModelUrl = `${BASE_URL}models/${modelSlug}.glb`;
+  const { modelSlug, primaryPath, candidates } = getCarModelPaths(car);
+  const candidateKey = candidates.join('|');
 
-  // Probe exact model URL using Vite BASE_URL (works on both localhost and /car-hub/ GitHub Pages)
+  // Strictly check ONLY this exact car's own `.glb` paths — never substitute another car's model
   useEffect(() => {
     let cancelled = false;
     setStatus('checking');
     setGlbSrc('');
-    setIsDemoModel(false);
     setModelLoaded(false);
-
-    const candidates = [
-      car?.modelUrl || null,
-      modelSlug ? `${BASE_URL}models/${modelSlug}.glb` : null,
-      car?.id ? `${BASE_URL}models/${car.id}.glb` : null
-    ].filter(Boolean);
 
     (async () => {
       const failures = [];
@@ -70,16 +50,16 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
 
       if (!cancelled) {
         console.error(
-          `[CAR-HUB 3D Viewer] 3D model file not found for "${car?.brand} ${car?.model}". Checked: ${failures.join(', ')}`
+          `[CAR-HUB 3D Viewer] 3D model not yet added for "${car?.brand} ${car?.model} (${car?.year})". Checked: ${failures.join(', ')}`
         );
-        setStatus('fallback');
+        setStatus('missing');
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [car?.id, car?.brand, car?.model, car?.modelUrl, modelSlug]);
+  }, [car?.id, car?.brand, car?.model, car?.year, candidateKey]);
 
   // Attach load & error listeners to <model-viewer>
   useEffect(() => {
@@ -92,10 +72,10 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
 
     function handleError(event) {
       console.error(
-        `[CAR-HUB 3D Viewer] Failed to decode/render 3D model at "${glbSrc}"`,
+        `[CAR-HUB 3D Viewer] Failed to decode/render 3D model "${glbSrc}" for "${car?.brand} ${car?.model}"`,
         event?.detail || event
       );
-      setStatus('fallback');
+      setStatus('missing');
     }
 
     el.addEventListener('load', handleLoad);
@@ -104,27 +84,20 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
       el.removeEventListener('load', handleLoad);
       el.removeEventListener('error', handleError);
     };
-  }, [status, glbSrc]);
-
-  function handleLoadDemo3D() {
-    setModelLoaded(false);
-    setIsDemoModel(true);
-    setGlbSrc(DEMO_GLB_URL);
-    setStatus('ready');
-  }
+  }, [status, glbSrc, car?.brand, car?.model]);
 
   if (status === 'checking') {
     return (
       <div className="viewer-3d-stage">
         <div className="viewer-3d-loading">
           <RotateCw size={24} className="spin" color="var(--gold)" />
-          <span>Loading 3D Model...</span>
+          <span>Loading {car?.brand} {car?.model} 3D Model...</span>
         </div>
       </div>
     );
   }
 
-  if (status === 'fallback' || !glbSrc) {
+  if (status === 'missing' || !glbSrc) {
     return (
       <div className="viewer-3d-fallback">
         <CarImage car={car} className="viewer-3d-fallback-img" />
@@ -132,30 +105,20 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
           <div className="viewer-3d-fallback-badge">
             <Box size={15} color="var(--gold)" />
             <span>
-              3D model not available for this car — showing Photo View{' '}
-              <code>{primaryModelUrl}</code>
+              3D model not yet added for this car{' '}
+              <code>{primaryPath || `models/${modelSlug}.glb`}</code>
             </span>
           </div>
-          <div className="viewer-3d-fallback-actions">
+          {onSwitchToPhoto && (
             <button
               type="button"
-              className="viewer-3d-demo-btn"
-              onClick={handleLoadDemo3D}
+              className="viewer-3d-photo-btn"
+              onClick={onSwitchToPhoto}
             >
-              <Sparkles size={13} />
-              Try Interactive 3D Demo
+              <Images size={13} />
+              Photo View
             </button>
-            {onSwitchToPhoto && (
-              <button
-                type="button"
-                className="viewer-3d-photo-btn"
-                onClick={onSwitchToPhoto}
-              >
-                <Images size={13} />
-                Photo View
-              </button>
-            )}
-          </div>
+          )}
         </div>
       </div>
     );
@@ -166,8 +129,8 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
       <model-viewer
         ref={viewerRef}
         src={glbSrc}
-        poster={isDemoModel ? undefined : car.image}
-        alt={`Interactive 3D model of ${isDemoModel ? 'Ferrari 458 Demo' : `${car.brand} ${car.model}`}`}
+        poster={car.image}
+        alt={`Interactive 3D model of ${car.brand} ${car.model} (${car.year})`}
         camera-controls
         auto-rotate
         rotation-per-second="18deg"
@@ -199,8 +162,7 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
       <div className="viewer-3d-hint">
         <Box size={13} color="var(--gold)" />
         <span>
-          {isDemoModel ? '3D Demo (Ferrari 458) • ' : ''}
-          Drag to rotate • Pinch or scroll to zoom
+          {car.brand} {car.model} • Drag to rotate • Pinch or scroll to zoom
         </span>
       </div>
     </div>

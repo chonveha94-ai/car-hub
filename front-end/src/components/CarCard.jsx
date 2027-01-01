@@ -1,6 +1,7 @@
 import React from 'react';
-import { Images } from 'lucide-react';
+import { Images, Box } from 'lucide-react';
 import { CarImage } from './CarImage';
+import { hasBundled3DModel } from '../utils/modelRegistry';
 
 export function CarCard({ car, onSelect }) {
   const formattedPrice = new Intl.NumberFormat('en-US', {
@@ -10,6 +11,7 @@ export function CarCard({ car, onSelect }) {
   }).format(car.price);
 
   const photoCount = Array.isArray(car.images) && car.images.length > 0 ? car.images.length : 1;
+  const has3D = hasBundled3DModel(car);
 
   return (
     <button type="button" className="car-card" onClick={() => onSelect(car)}>
@@ -20,6 +22,12 @@ export function CarCard({ car, onSelect }) {
           <span className="car-photo-count-badge" title={`${photoCount} photos`}>
             <Images size={11} />
             {photoCount}
+          </span>
+        )}
+        {has3D && (
+          <span className="car-3d-badge" title="Interactive 3D model available">
+            <Box size={11} />
+            3D
           </span>
         )}
         {car.isNewArrival && (
