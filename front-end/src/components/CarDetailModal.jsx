@@ -101,8 +101,8 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
 
   if (!car) return null;
 
-  const has3DModel = hasBundled3DModel(car);
-  const activeViewMode = has3DModel ? viewMode : 'photo';
+  const hasExactGlb = hasBundled3DModel(car);
+  const activeViewMode = viewMode;
 
   const photos =
     Array.isArray(car.images) && car.images.length > 0
@@ -136,9 +136,9 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
 
   function handleSelectTab(tabId) {
     setActiveTab(tabId);
-    if (tabId === '3d' && has3DModel) {
+    if (tabId === '3d') {
       setViewMode('3d');
-    } else if (viewMode === '3d' && tabId !== '3d') {
+    } else if (viewMode === '3d') {
       setViewMode('photo');
     }
   }
@@ -162,30 +162,28 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
               {car.brand} • {car.year}
             </span>
 
-            {has3DModel && (
-              <div className="view-mode-toggle" role="tablist" aria-label="Vehicle media mode">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeViewMode === 'photo'}
-                  className={`view-mode-btn ${activeViewMode === 'photo' ? 'active' : ''}`}
-                  onClick={() => handleSwitchMediaMode('photo')}
-                >
-                  <Images size={13} />
-                  <span>Photo View</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeViewMode === '3d'}
-                  className={`view-mode-btn ${activeViewMode === '3d' ? 'active' : ''}`}
-                  onClick={() => handleSwitchMediaMode('3d')}
-                >
-                  <Box size={13} />
-                  <span>3D View</span>
-                </button>
-              </div>
-            )}
+            <div className="view-mode-toggle" role="tablist" aria-label="Vehicle media mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeViewMode === 'photo'}
+                className={`view-mode-btn ${activeViewMode === 'photo' ? 'active' : ''}`}
+                onClick={() => handleSwitchMediaMode('photo')}
+              >
+                <Images size={13} />
+                <span>Photo View</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeViewMode === '3d'}
+                className={`view-mode-btn ${activeViewMode === '3d' ? 'active' : ''}`}
+                onClick={() => handleSwitchMediaMode('3d')}
+              >
+                <Box size={13} />
+                <span>3D View</span>
+              </button>
+            </div>
           </div>
 
           <button
@@ -336,18 +334,16 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
               <span>Interior &amp; Details</span>
             </button>
 
-            {has3DModel && (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === '3d'}
-                className={`showcase-tab-btn gold ${activeTab === '3d' ? 'active' : ''}`}
-                onClick={() => handleSelectTab('3d')}
-              >
-                <Box size={14} />
-                <span>3D Model</span>
-              </button>
-            )}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === '3d'}
+              className={`showcase-tab-btn gold ${activeTab === '3d' ? 'active' : ''}`}
+              onClick={() => handleSelectTab('3d')}
+            >
+              <Box size={14} />
+              <span>3D Model</span>
+            </button>
           </div>
 
           {/* Tab Panel Content with Smooth Transition */}
@@ -463,15 +459,17 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
               </div>
             )}
 
-            {activeTab === '3d' && has3DModel && (
+            {activeTab === '3d' && (
               <div className="showcase-3d-info">
                 <div className="detail-spec-box" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <Cpu size={18} color="var(--gold)" style={{ flexShrink: 0 }} />
                   <div>
-                    <div className="spec-label">Interactive 360° Studio</div>
+                    <div className="spec-label">
+                      {hasExactGlb ? 'Interactive 360° GLB Studio' : 'Interactive 360° Three.js Studio'}
+                    </div>
                     <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 2 }}>
                       Drag with mouse or finger to orbit around the <strong>{car.brand} {car.model}</strong>,
-                      pinch or scroll to zoom in on aero details, or launch mobile AR mode.
+                      pinch or scroll to zoom in on aero details, or use the Spin / Lights / Reset controls.
                     </div>
                   </div>
                 </div>

@@ -3201,3 +3201,74 @@ body,
     display: none;
   }
 }
+
+
+/* Interactive Three.js 3D Showroom Studio */
+.three-showroom-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.three-showroom-canvas:active {
+  cursor: grabbing;
+}
+
+.studio-3d-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 48px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.studio-3d-btn {
+  pointer-events: auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 11, 15, 0.78);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.16s ease;
+}
+
+.studio-3d-btn:hover {
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.studio-3d-btn.active {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+}
+
+@media (max-width: 480px) {
+  .studio-3d-controls {
+    bottom: 44px;
+    right: 8px;
+    left: 8px;
+    justify-content: flex-end;
+  }
+
+  .viewer-3d-hint {
+    font-size: 0.66rem;
+    padding: 4px 9px;
+    max-width: calc(100% - 16px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
