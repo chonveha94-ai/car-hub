@@ -1,11 +1,25 @@
 const BASE_URL = import.meta.env.BASE_URL || '/';
 
 /**
- * Exact `.glb` model slugs currently bundled in `front-end/public/models/`.
- * Add new slugs here as you upload additional per-car `.glb` files so the UI
- * can highlight 3D-ready vehicles without ever substituting another car's model.
+ * Automatically populated by Vite from `front-end/public/models/*.glb`.
+ * Whenever you drop a new `<model-slug>.glb` into `front-end/public/models/`
+ * and rebuild, it is detected automatically with exact filename casing.
  */
-export const AVAILABLE_3D_MODEL_SLUGS = new Set(['458-speciale']);
+/* global __AVAILABLE_GLB_FILES__ */
+const RAW_GLB_FILES =
+  typeof __AVAILABLE_GLB_FILES__ !== 'undefined' && Array.isArray(__AVAILABLE_GLB_FILES__)
+    ? __AVAILABLE_GLB_FILES__
+    : ['458-speciale.glb'];
+
+// Map lowercase base slug -> exact filename in `public/models/`
+const GLB_SLUG_TO_FILENAME = new Map(
+  RAW_GLB_FILES.map((fileName) => [
+    fileName.replace(/\.glb$/i, '').toLowerCase(),
+    fileName
+  ])
+);
+
+export const AVAILABLE_3D_MODEL_SLUGS = new Set(GLB_SLUG_TO_FILENAME.keys());
 
 export function getModelSlug(car) {
   if (!car) return '';
@@ -17,22 +31,31 @@ export function getModelSlug(car) {
     .replace(/^-|-$/g, '');
 }
 
-export function getCarModelPaths(car) {
+/**
+ * Returns the exact `${import.meta.env.BASE_URL}models/<file>.glb` URL if this
+ * specific car has a matching `.glb` file in `front-end/public/models/` (or an
+ * explicit `car.modelUrl`). Returns `null` if no matching 3D asset exists.
+ */
+export function getCarModelUrl(car) {
+  if (!car) return null;
+  if (car.modelUrl) return car.modelUrl;
+
   const modelSlug = getModelSlug(car);
-  const paths = [];
-  if (car?.modelUrl) paths.push(car.modelUrl);
-  if (modelSlug) paths.push(`${BASE_URL}models/${modelSlug}.glb`);
-  if (car?.id && car.id !== modelSlug) paths.push(`${BASE_URL}models/${car.id}.glb`);
-  return {
-    modelSlug,
-    primaryPath: modelSlug ? `${BASE_URL}models/${modelSlug}.glb` : '',
-    candidates: paths
-  };
+  const idSlug = String(car.id || '').toLowerCase();
+
+  const exactFile =
+    GLB_SLUG_TO_FILENAME.get(modelSlug) ||
+    GLB_SLUG_TO_FILENAME.get(idSlug) ||
+    null;
+
+  return exactFile ? `${BASE_URL}models/${exactFile}` : null;
+}
+
+export function getExpectedModelFilename(car) {
+  const slug = getModelSlug(car);
+  return slug ? `${slug}.glb` : '';
 }
 
 export function hasBundled3DModel(car) {
-  if (!car) return false;
-  if (car.modelUrl) return true;
-  const slug = getModelSlug(car);
-  return AVAILABLE_3D_MODEL_SLUGS.has(slug) || AVAILABLE_3D_MODEL_SLUGS.has(car.id);
+  return Boolean(getCarModelUrl(car));
 }

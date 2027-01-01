@@ -2204,6 +2204,7 @@ select.field-input option {
 
 .detail-overlay-close {
   position: static;
+  margin-left: auto;
 }
 
 .detail-hero--3d {

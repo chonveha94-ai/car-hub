@@ -1,6 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { X, Plus, ShoppingBag, ChevronLeft, ChevronRight, Images, Box, RotateCw } from 'lucide-react';
 import { CarImage } from './CarImage';
+import { hasBundled3DModel } from '../utils/modelRegistry';
 
 // Lazy-load the 3D viewer chunk ONLY when a user switches to 3D View inside the modal
 const Car3DViewer = lazy(() => import('./Car3DViewer'));
@@ -15,6 +16,9 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
   }, [car?.id]);
 
   if (!car) return null;
+
+  const has3DModel = hasBundled3DModel(car);
+  const activeViewMode = has3DModel ? viewMode : 'photo';
 
   const photos =
     Array.isArray(car.images) && car.images.length > 0
@@ -45,28 +49,30 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         {/* Non-blocking top controls wrapper: pointer-events: none on bar, auto ONLY on buttons */}
         <div className="detail-overlay-bar">
-          <div className="view-mode-toggle" role="tablist" aria-label="Vehicle inspection mode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'photo'}
-              className={`view-mode-btn ${viewMode === 'photo' ? 'active' : ''}`}
-              onClick={() => setViewMode('photo')}
-            >
-              <Images size={14} />
-              <span>Photo View</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === '3d'}
-              className={`view-mode-btn ${viewMode === '3d' ? 'active' : ''}`}
-              onClick={() => setViewMode('3d')}
-            >
-              <Box size={14} />
-              <span>3D View</span>
-            </button>
-          </div>
+          {has3DModel && (
+            <div className="view-mode-toggle" role="tablist" aria-label="Vehicle inspection mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeViewMode === 'photo'}
+                className={`view-mode-btn ${activeViewMode === 'photo' ? 'active' : ''}`}
+                onClick={() => setViewMode('photo')}
+              >
+                <Images size={14} />
+                <span>Photo View</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeViewMode === '3d'}
+                className={`view-mode-btn ${activeViewMode === '3d' ? 'active' : ''}`}
+                onClick={() => setViewMode('3d')}
+              >
+                <Box size={14} />
+                <span>3D View</span>
+              </button>
+            </div>
+          )}
 
           <button
             type="button"
@@ -79,8 +85,8 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
         </div>
 
         {/* Hero Stage: Photo View or Lazy-Loaded Interactive 3D Car Viewer */}
-        <div className={`detail-hero ${viewMode === '3d' ? 'detail-hero--3d' : ''}`}>
-          {viewMode === '3d' ? (
+        <div className={`detail-hero ${activeViewMode === '3d' ? 'detail-hero--3d' : ''}`}>
+          {activeViewMode === '3d' ? (
             <Suspense
               fallback={
                 <div className="viewer-3d-stage">
@@ -125,7 +131,7 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
           )}
         </div>
 
-        {viewMode === 'photo' && photos.length > 1 && (
+        {activeViewMode === 'photo' && photos.length > 1 && (
           <div className="gallery-strip no-scrollbar">
             {photos.map((url, idx) => (
               <button

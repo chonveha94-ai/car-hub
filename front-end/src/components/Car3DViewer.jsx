@@ -2,69 +2,24 @@ import React, { useEffect, useState, useRef } from 'react';
 import '@google/model-viewer';
 import { Box, Images, RotateCw } from 'lucide-react';
 import { CarImage } from './CarImage';
-import { getCarModelPaths } from '../utils/modelRegistry';
-
-async function verifyGlbExists(url) {
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
-    const contentType = (res.headers.get('content-type') || '').toLowerCase();
-    // Vite dev server & SPA routers return 200 text/html for missing static files
-    if (contentType.includes('text/html')) {
-      return { ok: false, reason: 'Returned HTML (file not found in public/models/)' };
-    }
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, reason: err.message || 'Network error' };
-  }
-}
+import { getCarModelUrl, getExpectedModelFilename } from '../utils/modelRegistry';
 
 export default function Car3DViewer({ car, onSwitchToPhoto }) {
   const viewerRef = useRef(null);
-  const [status, setStatus] = useState('checking'); // 'checking' | 'ready' | 'missing'
-  const [glbSrc, setGlbSrc] = useState('');
+  const glbSrc = getCarModelUrl(car);
+  const expectedFile = getExpectedModelFilename(car);
+
+  const [loadFailed, setLoadFailed] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
 
-  const { modelSlug, primaryPath, candidates } = getCarModelPaths(car);
-  const candidateKey = candidates.join('|');
-
-  // Strictly check ONLY this exact car's own `.glb` paths — never substitute another car's model
   useEffect(() => {
-    let cancelled = false;
-    setStatus('checking');
-    setGlbSrc('');
+    setLoadFailed(false);
     setModelLoaded(false);
+  }, [car?.id, glbSrc]);
 
-    (async () => {
-      const failures = [];
-      for (const candidate of candidates) {
-        const result = await verifyGlbExists(candidate);
-        if (cancelled) return;
-        if (result.ok) {
-          setGlbSrc(candidate);
-          setStatus('ready');
-          return;
-        }
-        failures.push(`${candidate} (${result.reason})`);
-      }
-
-      if (!cancelled) {
-        console.error(
-          `[CAR-HUB 3D Viewer] 3D model not yet added for "${car?.brand} ${car?.model} (${car?.year})". Checked: ${failures.join(', ')}`
-        );
-        setStatus('missing');
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [car?.id, car?.brand, car?.model, car?.year, candidateKey]);
-
-  // Attach load & error listeners to <model-viewer>
   useEffect(() => {
     const el = viewerRef.current;
-    if (!el || status !== 'ready' || !glbSrc) return;
+    if (!el || !glbSrc || loadFailed) return;
 
     function handleLoad() {
       setModelLoaded(true);
@@ -72,10 +27,10 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
 
     function handleError(event) {
       console.error(
-        `[CAR-HUB 3D Viewer] Failed to decode/render 3D model "${glbSrc}" for "${car?.brand} ${car?.model}"`,
+        `[CAR-HUB 3D Viewer] Failed to load 3D model "${glbSrc}" for "${car?.brand} ${car?.model}"`,
         event?.detail || event
       );
-      setStatus('missing');
+      setLoadFailed(true);
     }
 
     el.addEventListener('load', handleLoad);
@@ -84,20 +39,9 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
       el.removeEventListener('load', handleLoad);
       el.removeEventListener('error', handleError);
     };
-  }, [status, glbSrc, car?.brand, car?.model]);
+  }, [glbSrc, loadFailed, car?.brand, car?.model]);
 
-  if (status === 'checking') {
-    return (
-      <div className="viewer-3d-stage">
-        <div className="viewer-3d-loading">
-          <RotateCw size={24} className="spin" color="var(--gold)" />
-          <span>Loading {car?.brand} {car?.model} 3D Model...</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (status === 'missing' || !glbSrc) {
+  if (!glbSrc || loadFailed) {
     return (
       <div className="viewer-3d-fallback">
         <CarImage car={car} className="viewer-3d-fallback-img" />
@@ -105,8 +49,7 @@ export default function Car3DViewer({ car, onSwitchToPhoto }) {
           <div className="viewer-3d-fallback-badge">
             <Box size={15} color="var(--gold)" />
             <span>
-              3D model not yet added for this car{' '}
-              <code>{primaryPath || `models/${modelSlug}.glb`}</code>
+              Unable to load 3D model <code>models/{expectedFile}</code> — showing Photo View
             </span>
           </div>
           {onSwitchToPhoto && (
