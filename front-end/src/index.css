@@ -2185,11 +2185,36 @@ select.field-input option {
 /* ==========================================
    1. 3D CAR VIEWER (CarDetailModal)
    ========================================== */
-.view-mode-toggle {
+.detail-overlay-bar {
   position: absolute;
   top: 12px;
   left: 12px;
-  z-index: 6;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.detail-overlay-bar > * {
+  pointer-events: auto;
+}
+
+.detail-overlay-close {
+  position: static;
+}
+
+.detail-hero--3d {
+  aspect-ratio: auto;
+  height: 440px;
+  min-height: 400px;
+  position: relative;
+  pointer-events: auto;
+}
+
+.view-mode-toggle {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2199,6 +2224,7 @@ select.field-input option {
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
 }
 
 .view-mode-btn {
@@ -2228,11 +2254,28 @@ select.field-input option {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 260px;
-  background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.14), rgba(9, 11, 15, 0.94) 72%);
+  min-height: 400px;
+  background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.16), rgba(9, 11, 15, 0.96) 72%);
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: auto;
+}
+
+model-viewer.car-model-viewer {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: block;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: grab;
+  --poster-color: transparent;
+}
+
+model-viewer.car-model-viewer:active {
+  cursor: grabbing;
 }
 
 .viewer-3d-loading {
@@ -2243,6 +2286,27 @@ select.field-input option {
   color: #e2e8f0;
   font-size: 0.86rem;
   font-weight: 600;
+  pointer-events: none;
+}
+
+.viewer-3d-loading-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(9, 11, 15, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
 }
 
 .viewer-3d-hint {
@@ -2270,11 +2334,13 @@ select.field-input option {
   position: relative;
   width: 100%;
   height: 100%;
+  min-height: 400px;
 }
 
 .viewer-3d-fallback-img {
   width: 100%;
   height: 100%;
+  min-height: 400px;
   object-fit: cover;
   display: block;
 }
@@ -2289,9 +2355,9 @@ select.field-input option {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(9, 11, 15, 0.82);
+  background: rgba(9, 11, 15, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -2300,6 +2366,7 @@ select.field-input option {
 .viewer-3d-fallback-badge {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 7px;
   font-size: 0.76rem;
   color: #f1f5f9;
@@ -2311,7 +2378,32 @@ select.field-input option {
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.12);
   color: #fbbf24;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+}
+
+.viewer-3d-fallback-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.viewer-3d-demo-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.viewer-3d-demo-btn:hover {
+  background: var(--gold);
+  color: #090b0f;
 }
 
 .viewer-3d-photo-btn {

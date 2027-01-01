@@ -35,6 +35,7 @@ jobs:
       - name: Build Front-End for GitHub Pages
         working-directory: front-end
         env:
+          GITHUB_PAGES: 'true'
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
         run: npm run build

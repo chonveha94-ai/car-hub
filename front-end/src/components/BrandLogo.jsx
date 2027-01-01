@@ -1,5 +1,7 @@
 import React from 'react';
 
+const BASE = import.meta.env.BASE_URL || '/';
+
 export function BrandLogo({ size = 'md', showTagline = false }) {
   if (size === 'lg') {
     return (
@@ -12,7 +14,7 @@ export function BrandLogo({ size = 'md', showTagline = false }) {
         }}
       >
         <img
-          src="./logo-full.png"
+          src={`${BASE}logo-full.png`}
           alt="CAR-HUB Logo"
           style={{
             width: 152,
@@ -44,7 +46,7 @@ export function BrandLogo({ size = 'md', showTagline = false }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 9, userSelect: 'none' }}>
       <img
-        src="./logo-emblem.png"
+        src={`${BASE}logo-emblem.png`}
         alt="CAR-HUB Emblem"
         style={{
           width: iconSize,

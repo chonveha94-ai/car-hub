@@ -2,7 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { X, Plus, ShoppingBag, ChevronLeft, ChevronRight, Images, Box, RotateCw } from 'lucide-react';
 import { CarImage } from './CarImage';
 
-// Lazy-load the 3D viewer chunk ONLY when a user opens 3D View inside the modal
+// Lazy-load the 3D viewer chunk ONLY when a user switches to 3D View inside the modal
 const Car3DViewer = lazy(() => import('./Car3DViewer'));
 
 export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
@@ -43,18 +43,8 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
   return (
     <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="modal-close-btn"
-          onClick={onClose}
-          aria-label="Close vehicle details"
-        >
-          <X size={18} />
-        </button>
-
-        {/* Hero Stage: Photo View or Lazy-Loaded 3D Car Viewer */}
-        <div className="detail-hero" style={{ position: 'relative' }}>
-          {/* Photo View / 3D View Toggle */}
+        {/* Non-blocking top controls wrapper: pointer-events: none on bar, auto ONLY on buttons */}
+        <div className="detail-overlay-bar">
           <div className="view-mode-toggle" role="tablist" aria-label="Vehicle inspection mode">
             <button
               type="button"
@@ -78,6 +68,18 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
             </button>
           </div>
 
+          <button
+            type="button"
+            className="modal-close-btn detail-overlay-close"
+            onClick={onClose}
+            aria-label="Close vehicle details"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Hero Stage: Photo View or Lazy-Loaded Interactive 3D Car Viewer */}
+        <div className={`detail-hero ${viewMode === '3d' ? 'detail-hero--3d' : ''}`}>
           {viewMode === '3d' ? (
             <Suspense
               fallback={
