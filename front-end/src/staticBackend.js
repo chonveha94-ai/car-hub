@@ -7,11 +7,11 @@ const KEYS = {
   sessionUser: 'carhub_static_session_user_v1'
 };
 
-const DEMO_USER = {
-  id: 'usr-demo-001',
+const DEFAULT_MEMBER = {
+  id: 'usr-member-001',
   firstName: 'Alex',
   lastName: 'Mercer',
-  email: 'demo@carhub.com',
+  email: 'member@carhub.com',
   phone: '+15550109988',
   address: '742 Apex Boulevard, Beverly Hills, CA 90210',
   password: 'Password123!'
@@ -37,8 +37,8 @@ function writeJson(key, value) {
 function getUsers() {
   const users = readJson(KEYS.users, null);
   if (!Array.isArray(users) || users.length === 0) {
-    writeJson(KEYS.users, [DEMO_USER]);
-    return [DEMO_USER];
+    writeJson(KEYS.users, [DEFAULT_MEMBER]);
+    return [DEFAULT_MEMBER];
   }
   return users;
 }

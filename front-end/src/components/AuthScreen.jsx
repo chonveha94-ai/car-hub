@@ -254,21 +254,6 @@ export function AuthScreen({ onLoginSuccess, theme = 'dark' }) {
                 Create new account
               </button>
             </div>
-
-            <div
-              style={{
-                marginTop: 14,
-                padding: '9px 12px',
-                borderRadius: 10,
-                background: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
-                fontSize: '0.76rem',
-                color: 'var(--text-muted)',
-                textAlign: 'center'
-              }}
-            >
-              Demo customer: <strong>demo@carhub.com</strong> / <strong>Password123!</strong>
-            </div>
           </>
         ) : (
           <>

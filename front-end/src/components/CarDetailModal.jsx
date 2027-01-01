@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Plus,
@@ -6,22 +6,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Images,
-  Box,
-  RotateCw,
   Gauge,
   Zap,
   Timer,
-  Cpu,
   ShieldCheck,
   Sparkles,
   Award,
   Layers
 } from 'lucide-react';
 import { CarImage } from './CarImage';
-import { hasBundled3DModel } from '../utils/modelRegistry';
-
-// Lazy-load the 3D viewer chunk ONLY when a user activates 3D View
-const Car3DViewer = lazy(() => import('./Car3DViewer'));
 
 function extractFirstNumber(str) {
   const match = String(str || '').replace(/,/g, '').match(/\d+(\.\d+)?/);
@@ -80,12 +73,10 @@ function getCategoryHighlights(car) {
 
 export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
   const [photoIndex, setPhotoIndex] = useState(0);
-  const [viewMode, setViewMode] = useState('photo'); // 'photo' | '3d'
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'performance' | 'interior' | '3d'
+  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'performance' | 'interior'
 
   useEffect(() => {
     setPhotoIndex(0);
-    setViewMode('photo');
     setActiveTab('overview');
   }, [car?.id]);
 
@@ -100,9 +91,6 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
   }, [car, onClose]);
 
   if (!car) return null;
-
-  const hasExactGlb = hasBundled3DModel(car);
-  const activeViewMode = viewMode;
 
   const photos =
     Array.isArray(car.images) && car.images.length > 0
@@ -134,56 +122,21 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
     setPhotoIndex((i) => (i + 1) % photos.length);
   }
 
-  function handleSelectTab(tabId) {
-    setActiveTab(tabId);
-    if (tabId === '3d') {
-      setViewMode('3d');
-    } else if (viewMode === '3d') {
-      setViewMode('photo');
-    }
-  }
-
-  function handleSwitchMediaMode(mode) {
-    setViewMode(mode);
-    if (mode === '3d') {
-      setActiveTab('3d');
-    } else if (activeTab === '3d') {
-      setActiveTab('overview');
-    }
-  }
-
   return (
-    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${car.brand} ${car.model} showcase`}>
+    <div
+      className="modal-overlay"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${car.brand} ${car.model} showcase`}
+    >
       <div className="modal-card showcase-modal" onClick={(e) => e.stopPropagation()}>
-        {/* Non-blocking top controls wrapper: pointer-events: none on bar, auto ONLY on buttons */}
+        {/* Top Overlay Bar: Brand/Year Pill + Close Button */}
         <div className="detail-overlay-bar">
           <div className="showcase-top-left">
             <span className="showcase-brand-chip">
               {car.brand} • {car.year}
             </span>
-
-            <div className="view-mode-toggle" role="tablist" aria-label="Vehicle media mode">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeViewMode === 'photo'}
-                className={`view-mode-btn ${activeViewMode === 'photo' ? 'active' : ''}`}
-                onClick={() => handleSwitchMediaMode('photo')}
-              >
-                <Images size={13} />
-                <span>Photo View</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeViewMode === '3d'}
-                className={`view-mode-btn ${activeViewMode === '3d' ? 'active' : ''}`}
-                onClick={() => handleSwitchMediaMode('3d')}
-              >
-                <Box size={13} />
-                <span>3D View</span>
-              </button>
-            </div>
           </div>
 
           <button
@@ -196,73 +149,58 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
           </button>
         </div>
 
-        {/* Hero Stage: Photo View or Lazy-Loaded Interactive 3D Car Viewer */}
-        <div className={`detail-hero showcase-hero ${activeViewMode === '3d' ? 'detail-hero--3d' : ''}`}>
-          {activeViewMode === '3d' ? (
-            <Suspense
-              fallback={
-                <div className="viewer-3d-stage">
-                  <div className="viewer-3d-loading">
-                    <RotateCw size={24} className="spin" color="var(--gold)" />
-                    <span>Initializing 3D Viewer...</span>
-                  </div>
-                </div>
-              }
-            >
-              <Car3DViewer car={car} onSwitchToPhoto={() => handleSwitchMediaMode('photo')} />
-            </Suspense>
-          ) : (
-            <div key={`${car.id}-photo-${photoIndex}`} className="showcase-media-frame">
-              <CarImage car={{ ...car, image: activePhoto }} />
-              <div className="showcase-hero-vignette" aria-hidden="true" />
+        {/* Hero Photo Stage with Telemetry Callouts & Multi-Photo Gallery */}
+        <div className="detail-hero showcase-hero">
+          <div key={`${car.id}-photo-${photoIndex}`} className="showcase-media-frame">
+            <CarImage car={{ ...car, image: activePhoto }} />
+            <div className="showcase-hero-vignette" aria-hidden="true" />
 
-              {/* Spec Callout Pills over Hero Bottom-Left */}
-              <div className="showcase-callouts" aria-label="Headline performance specs">
+            {/* Spec Callout Pills */}
+            <div className="showcase-callouts" aria-label="Headline performance specs">
+              <span className="showcase-callout-pill">
+                <Gauge size={13} color="var(--gold)" />
+                <span>{car.topSpeed}</span>
+              </span>
+              <span className="showcase-callout-pill">
+                <Zap size={13} color="var(--gold)" />
+                <span>{car.horsepower}</span>
+              </span>
+              {car.acceleration && (
                 <span className="showcase-callout-pill">
-                  <Gauge size={13} color="var(--gold)" />
-                  <span>{car.topSpeed}</span>
+                  <Timer size={13} color="var(--gold)" />
+                  <span>{car.acceleration}</span>
                 </span>
-                <span className="showcase-callout-pill">
-                  <Zap size={13} color="var(--gold)" />
-                  <span>{car.horsepower}</span>
-                </span>
-                {car.acceleration && (
-                  <span className="showcase-callout-pill">
-                    <Timer size={13} color="var(--gold)" />
-                    <span>{car.acceleration}</span>
-                  </span>
-                )}
-              </div>
-
-              {photos.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    className="gallery-nav-btn left"
-                    onClick={prevPhoto}
-                    aria-label="Previous photo"
-                  >
-                    <ChevronLeft size={20} />
-                  </button>
-                  <button
-                    type="button"
-                    className="gallery-nav-btn right"
-                    onClick={nextPhoto}
-                    aria-label="Next photo"
-                  >
-                    <ChevronRight size={20} />
-                  </button>
-                  <div className="gallery-counter">
-                    <Images size={13} />
-                    {photoIndex + 1} / {photos.length}
-                  </div>
-                </>
               )}
             </div>
-          )}
+
+            {photos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="gallery-nav-btn left"
+                  onClick={prevPhoto}
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  className="gallery-nav-btn right"
+                  onClick={nextPhoto}
+                  aria-label="Next photo"
+                >
+                  <ChevronRight size={20} />
+                </button>
+                <div className="gallery-counter">
+                  <Images size={13} />
+                  {photoIndex + 1} / {photos.length}
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
-        {activeViewMode === 'photo' && photos.length > 1 && (
+        {photos.length > 1 && (
           <div className="gallery-strip no-scrollbar">
             {photos.map((url, idx) => (
               <button
@@ -306,7 +244,7 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
               role="tab"
               aria-selected={activeTab === 'overview'}
               className={`showcase-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
-              onClick={() => handleSelectTab('overview')}
+              onClick={() => setActiveTab('overview')}
             >
               <Sparkles size={14} />
               <span>Overview</span>
@@ -317,7 +255,7 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
               role="tab"
               aria-selected={activeTab === 'performance'}
               className={`showcase-tab-btn ${activeTab === 'performance' ? 'active' : ''}`}
-              onClick={() => handleSelectTab('performance')}
+              onClick={() => setActiveTab('performance')}
             >
               <Gauge size={14} />
               <span>Performance</span>
@@ -328,25 +266,14 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
               role="tab"
               aria-selected={activeTab === 'interior'}
               className={`showcase-tab-btn ${activeTab === 'interior' ? 'active' : ''}`}
-              onClick={() => handleSelectTab('interior')}
+              onClick={() => setActiveTab('interior')}
             >
               <Layers size={14} />
               <span>Interior &amp; Details</span>
             </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === '3d'}
-              className={`showcase-tab-btn gold ${activeTab === '3d' ? 'active' : ''}`}
-              onClick={() => handleSelectTab('3d')}
-            >
-              <Box size={14} />
-              <span>3D Model</span>
-            </button>
           </div>
 
-          {/* Tab Panel Content with Smooth Transition */}
+          {/* Tab Panel Content */}
           <div key={activeTab} className="showcase-tab-panel">
             {activeTab === 'overview' && (
               <>
@@ -455,32 +382,6 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
                       <span>{item}</span>
                     </span>
                   ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === '3d' && (
-              <div className="showcase-3d-info">
-                <div className="detail-spec-box" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Cpu size={18} color="var(--gold)" style={{ flexShrink: 0 }} />
-                  <div>
-                    <div className="spec-label">
-                      {hasExactGlb ? 'Interactive 360° 3D GLB Studio' : 'Interactive Studio Inspector'}
-                    </div>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 2 }}>
-                      {hasExactGlb ? (
-                        <>
-                          Drag with mouse or finger to orbit 360° around the real 3D{' '}
-                          <strong>{car.brand} {car.model}</strong>, pinch or scroll to zoom, or launch AR view.
-                        </>
-                      ) : (
-                        <>
-                          Drag across the <strong>{car.brand} {car.model}</strong> to tilt &amp; inspect exterior angles,
-                          or scroll / pinch / tap <strong>+/−</strong> to zoom up to 2.5× on real bodywork details.
-                        </>
-                      )}
-                    </div>
-                  </div>
                 </div>
               </div>
             )}

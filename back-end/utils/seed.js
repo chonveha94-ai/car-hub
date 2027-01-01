@@ -57,28 +57,28 @@ async function seedAdminUser() {
   }
 }
 
-async function seedDemoUser() {
-  const demoEmail = 'demo@carhub.com';
-  const existing = await User.findOne({ email: demoEmail });
+async function seedSampleCustomer() {
+  const memberEmail = 'member@carhub.com';
+  const existing = await User.findOne({ email: memberEmail });
   if (!existing) {
     const hashedPassword = await bcrypt.hash('Password123!', 10);
     await User.create({
-      id: 'usr-demo-001',
+      id: 'usr-member-001',
       firstName: 'Alex',
       lastName: 'Mercer',
-      email: demoEmail,
+      email: memberEmail,
       phone: '+15550109988',
       address: '742 Apex Boulevard, Beverly Hills, CA 90210',
       password: hashedPassword,
       role: 'user',
       isVerified: true
     });
-    console.log('Seeded demo customer account: demo@carhub.com');
+    console.log('Seeded starter customer account: member@carhub.com');
   } else if (existing.password && !isBcryptHash(existing.password)) {
     // Migrate legacy plaintext password to bcrypt
     existing.password = await bcrypt.hash(existing.password, 10);
     await existing.save();
-    console.log('Migrated demo user password to bcrypt hash.');
+    console.log('Migrated customer password to bcrypt hash.');
   }
 }
 
@@ -166,7 +166,7 @@ async function seedSampleOrders() {
   ];
 
   const customers = [
-    { name: 'Alex Mercer', email: 'demo@carhub.com', userId: 'usr-demo-001' },
+    { name: 'Alex Mercer', email: 'member@carhub.com', userId: 'usr-member-001' },
     { name: 'Elena Vance', email: 'elena.vance@apex.io', userId: 'usr-sample-002' },
     { name: 'Marcus Sterling', email: 'm.sterling@monaco.mc', userId: 'usr-sample-003' },
     { name: 'Sophia Chen', email: 'sophia.chen@velocity.co', userId: 'usr-sample-004' },
@@ -264,7 +264,7 @@ async function seedDatabase() {
     console.warn('User index sync note:', err.message);
   }
   await seedAdminUser();
-  await seedDemoUser();
+  await seedSampleCustomer();
   await seedCars();
   await seedPages();
   await seedSampleOrders();
