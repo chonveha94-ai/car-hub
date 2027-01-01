@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-export function CarImage({ car, className = '' }) {
+export function CarImage({ car, className = '', eager = false }) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [car?.image]);
 
   if (failed || !car?.image) {
     return (
@@ -43,7 +47,8 @@ export function CarImage({ car, className = '' }) {
       src={car.image}
       alt={`${car.brand} ${car.model} (${car.year})`}
       className={className}
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       onError={() => setFailed(true)}
     />
   );

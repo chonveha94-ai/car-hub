@@ -204,8 +204,8 @@ export const CARS_FALLBACK = [
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2011-03-04_Autosalon_Genf_1222.JPG/1280px-2011-03-04_Autosalon_Genf_1222.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bugatti_Veyron_16.4_Super_Sport_%2831038660761%29.jpg/1280px-Bugatti_Veyron_16.4_Super_Sport_%2831038660761%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bugatti_Veyron_%2835007838772%29.jpg/1280px-Bugatti_Veyron_%2835007838772%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Black_beast_part_2_%288217034820%29.jpg/1280px-Black_beast_part_2_%288217034820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Bugatti_Veyron_Super_Sport_%285491917622%29.jpg/1280px-Bugatti_Veyron_Super_Sport_%285491917622%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bugatti_Veyron_16.4_Super_Sport_%2850594611096%29.jpg/1280px-Bugatti_Veyron_16.4_Super_Sport_%2850594611096%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -312,7 +312,6 @@ export const CARS_FALLBACK = [
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2022_Bugatti_Chiron_Profil%C3%A9e.jpg/1280px-2022_Bugatti_Chiron_Profil%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2022_Bugatti_Chiron_Profil%C3%A9e.jpg/1280px-2022_Bugatti_Chiron_Profil%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2022_Bugatti_Chiron_Profil%C3%A9e_%28cropped%29.jpg/1280px-2022_Bugatti_Chiron_Profil%C3%A9e_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2022_Bugatti_Chiron_Profilee.jpg/1280px-2022_Bugatti_Chiron_Profilee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/2022_Bugatti_Chiron_Profil%C3%A9e_rear.jpg/1280px-2022_Bugatti_Chiron_Profil%C3%A9e_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
@@ -686,9 +685,9 @@ export const CARS_FALLBACK = [
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Autosammlung_Steim_-_Schramberg_089_Lamborghini_Diablo_VT_%287671937140%29.jpg/1280px-Autosammlung_Steim_-_Schramberg_089_Lamborghini_Diablo_VT_%287671937140%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Autosammlung_Steim_-_Schramberg_089_Lamborghini_Diablo_VT_%287671937140%29.jpg/1280px-Autosammlung_Steim_-_Schramberg_089_Lamborghini_Diablo_VT_%287671937140%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Autosammlung_Steim_-_Schramberg_090_Lamborghini_Diablo_VT_%287671948202%29.jpg/1280px-Autosammlung_Steim_-_Schramberg_090_Lamborghini_Diablo_VT_%287671948202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Autosammlung_Steim_-_Schramberg_088_Lamborghini_Diablo_VT_%287671926862%29.jpg/1280px-Autosammlung_Steim_-_Schramberg_088_Lamborghini_Diablo_VT_%287671926862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/A_few_rides_at_Cars_and_Coffee_in_Irvine_%288550009984%29.jpg/1280px-A_few_rides_at_Cars_and_Coffee_in_Irvine_%288550009984%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2001_Lamborghini_Diablo_VT_6.0.jpg/1280px-2001_Lamborghini_Diablo_VT_6.0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2001_Lamborghini_Diablo_VT_SP22.jpg/1280px-2001_Lamborghini_Diablo_VT_SP22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -716,7 +715,7 @@ export const CARS_FALLBACK = [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ferrari_SF90%2C_BAS_24%2C_Brussels_%28P1170486-RR%29.jpg/960px-Ferrari_SF90%2C_BAS_24%2C_Brussels_%28P1170486-RR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ferrari_SF90%2C_BAS_24%2C_Brussels_%28P1170502-RR%29.jpg/960px-Ferrari_SF90%2C_BAS_24%2C_Brussels_%28P1170502-RR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/2021_Ferrari_SF90_Stradale_3.jpg/960px-2021_Ferrari_SF90_Stradale_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2024_Ferrari_SF90_XX_Spider_2.jpg/960px-2024_Ferrari_SF90_XX_Spider_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2022_Ferrari_SF90_Stradale%2C_red_-_front_left.jpg/1280px-2022_Ferrari_SF90_Stradale%2C_red_-_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -772,7 +771,7 @@ export const CARS_FALLBACK = [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ferrari_296_GTB_1X7A6377.jpg/960px-Ferrari_296_GTB_1X7A6377.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ferrari_296_GTB_1X7A6379.jpg/960px-Ferrari_296_GTB_1X7A6379.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ferrari_296_GTB_IMG_8865.jpg/960px-Ferrari_296_GTB_IMG_8865.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Ferrari_296_GTB_IMG_8865_%28cropped%29.jpg/960px-Ferrari_296_GTB_IMG_8865_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2022_Ferrari_296_GTB_3.jpg/1280px-2022_Ferrari_296_GTB_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -945,12 +944,12 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Widely celebrated as Ferrari’s greatest naturally aspirated V8 berlinetta, revving cleanly to 9,000 rpm with Side Slip Control.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Lineup_at_the_Spanish_Bay_in_During_Car_Week_%2817838342364%29.jpg/1280px-Lineup_at_the_Spanish_Bay_in_During_Car_Week_%2817838342364%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ferrari_458_Speciale_red.jpg/1280px-Ferrari_458_Speciale_red.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Lineup_at_the_Spanish_Bay_in_During_Car_Week_%2817838342364%29.jpg/1280px-Lineup_at_the_Spanish_Bay_in_During_Car_Week_%2817838342364%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ferrari_458_Speciale_red.jpg/1280px-Ferrari_458_Speciale_red.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Ferrari_458_Speciale_6.jpg/1280px-Ferrari_458_Speciale_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ferrari_458_Speciale_10.jpg/1280px-Ferrari_458_Speciale_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ferrari_458_Speciale_2026-03-23.jpg/1280px-Ferrari_458_Speciale_2026-03-23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ferrari_458_Speciale_Monaco.jpg/1280px-Ferrari_458_Speciale_Monaco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -1154,12 +1153,12 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Named after Ayrton Senna, this uncompromising track weapon generates 800 kg of active downforce.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0424%29.jpg/960px-McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0424%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/McLaren_Senna%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A0404%29.jpg/960px-McLaren_Senna%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A0404%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0424%29.jpg/960px-McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0424%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0434%29.jpg/960px-McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0434%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/McLaren_Senna%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A0404%29.jpg/960px-McLaren_Senna%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A0404%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0468%29.jpg/960px-McLaren_Senna_GTR%2C_Geneva_International_Motor_Show_2018%2C_Le_Grand-Saconnex_%281X7A0468%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2019_McLaren_Senna_1.jpg/1280px-2019_McLaren_Senna_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2019_McLaren_Senna_2.jpg/1280px-2019_McLaren_Senna_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/2019_McLaren_Senna_3.jpg/1280px-2019_McLaren_Senna_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -1536,7 +1535,7 @@ export const CARS_FALLBACK = [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Aston_Martin_DBX707_1X7A0203.jpg/960px-Aston_Martin_DBX707_1X7A0203.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Aston_Martin_DBX707_1X7A0360.jpg/960px-Aston_Martin_DBX707_1X7A0360.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Aston_Martin_DBX707_1X7A6506.jpg/960px-Aston_Martin_DBX707_1X7A6506.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/ASTON_MARTIN_DBX_Straight_Six_China.jpg/960px-ASTON_MARTIN_DBX_Straight_Six_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2022_Aston_Martin_DBX707.jpg/1280px-2022_Aston_Martin_DBX707.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -1793,9 +1792,9 @@ export const CARS_FALLBACK = [
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Zenvo_TS1_GT.jpg/1280px-Zenvo_TS1_GT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Zenvo_TS1_GT.jpg/1280px-Zenvo_TS1_GT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Zenvo_TS1_front_wing.jpg/1280px-Zenvo_TS1_front_wing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://upload.wikimedia.org/wikipedia/commons/e/e9/Zenvo_ts1_front_light_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/2016-03-01_Geneva_Motor_Show_G221.JPG/1280px-2016-03-01_Geneva_Motor_Show_G221.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Zenvo_TS1_GT_%2880531%29.jpg/1280px-Zenvo_TS1_GT_%2880531%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Zenvo_TS1_GT_%2840499%29.jpg/1280px-Zenvo_TS1_GT_%2840499%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Zenvo_TS1_GT_%2831553%29.jpg/1280px-Zenvo_TS1_GT_%2831553%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -1818,12 +1817,12 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Stripped-out circuit sibling of the TS1 GT featuring full roll cage, slick-tire aero package, and raw supercharged thrust.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/2024_Zenvo_TSR_GT_FOS25.jpg/1280px-2024_Zenvo_TSR_GT_FOS25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Zenvo_TSR.jpg/1280px-Zenvo_TSR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/2024_Zenvo_TSR_GT_FOS25.jpg/1280px-2024_Zenvo_TSR_GT_FOS25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/2024_Zenvo_TSR_GT_SP24.jpg/1280px-2024_Zenvo_TSR_GT_SP24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2024_Zenvo_TSR_GT_SP_24.jpg/1280px-2024_Zenvo_TSR_GT_SP_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2016-03-01_Geneva_Motor_Show_G219.JPG/1280px-2016-03-01_Geneva_Motor_Show_G219.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Zenvo_TSR.jpg/1280px-Zenvo_TSR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/2017_Zenvo_TSR.jpg/1280px-2017_Zenvo_TSR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2016-03-01_Geneva_Motor_Show_G219.JPG/1280px-2016-03-01_Geneva_Motor_Show_G219.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/2016-03-01_Geneva_Motor_Show_G220.JPG/1280px-2016-03-01_Geneva_Motor_Show_G220.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -1960,7 +1959,7 @@ export const CARS_FALLBACK = [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Porsche_918_Spyder_IAA_2013.jpg/960px-Porsche_918_Spyder_IAA_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Porsche_918_Spyder_IAA_2013_Heckansicht_rechts.jpg/960px-Porsche_918_Spyder_IAA_2013_Heckansicht_rechts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Porsche_918_Spyder_IAA_2013_Heckansicht_links.jpg/960px-Porsche_918_Spyder_IAA_2013_Heckansicht_links.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Porsche_918_Spyder_IAA_2013_%28Zuschnitt%29.jpg/960px-Porsche_918_Spyder_IAA_2013_%28Zuschnitt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2014_Porsche_918_Spyder_-_Weissach_Package.jpg/1280px-2014_Porsche_918_Spyder_-_Weissach_Package.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -2438,12 +2437,10 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Finished in Koenigsegg’s proprietary diamond-weave shimmering white carbon fiber—only two examples exist on Earth.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Koenigsegg_CCXR_Edition_%281_von_2%29.jpg/1280px-Koenigsegg_CCXR_Edition_%281_von_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Koenigsegg_CCXR_SE_and_CCXR_Trevita_%2819842074056%29.jpg/1280px-Koenigsegg_CCXR_SE_and_CCXR_Trevita_%2819842074056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Koenigsegg_CCXR_Edition_%281_von_2%29.jpg/1280px-Koenigsegg_CCXR_Edition_%281_von_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Koenigsegg_CCXR_SE_and_CCXR_Trevita_%2819842074056%29.jpg/1280px-Koenigsegg_CCXR_SE_and_CCXR_Trevita_%2819842074056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Koenigsegg_CCXR_SE%2C_CCXR_Trevita%2C_and_Enzo_Ferrari_%2820031267116%29.jpg/1280px-Koenigsegg_CCXR_SE%2C_CCXR_Trevita%2C_and_Enzo_Ferrari_%2820031267116%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Koenigsegg_CCXR_Trevita_%2820031267116%29_cropped.jpg/1280px-Koenigsegg_CCXR_Trevita_%2820031267116%29_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Koenigsegg_CCXR_SE%2C_CCXR_Trevita%2C_and_Enzo_Ferrari_%2820031267116%29.jpg/1280px-Koenigsegg_CCXR_SE%2C_CCXR_Trevita%2C_and_Enzo_Ferrari_%2820031267116%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -2597,9 +2594,9 @@ export const CARS_FALLBACK = [
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pagani_Zonda_1.jpg/1280px-Pagani_Zonda_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pagani_Zonda_1.jpg/1280px-Pagani_Zonda_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pagani_Zonda_Cinque_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_%285%29.jpg/1280px-Pagani_Zonda_Cinque_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pagani_Zonda_R_motif_-_Flickr_-_exfordy.jpg/1280px-Pagani_Zonda_R_motif_-_Flickr_-_exfordy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Pagani_Zonda_R_motif_-_Flickr_-_exfordy_%281%29.jpg/1280px-Pagani_Zonda_R_motif_-_Flickr_-_exfordy_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Zonda_R_Front_1.jpg/1280px-Zonda_R_Front_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Pagani_Zonda_R_-_Flickr_-_The_Car_Spy.jpg/1280px-Pagani_Zonda_R_-_Flickr_-_The_Car_Spy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Pagani_Zonda_R_-_Flickr_-_The_Car_Spy_%281%29.jpg/1280px-Pagani_Zonda_R_-_Flickr_-_The_Car_Spy_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -2650,12 +2647,12 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Honed over 16,000 track kilometers at Imola, featuring Acquarello Light paint and four active aerodynamic flaps.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pagani_Huayra_Imola_Milano_1.jpg/1280px-Pagani_Huayra_Imola_Milano_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pagani_Huayra_Imola.jpg/1280px-Pagani_Huayra_Imola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pagani_Huayra_Imola.jpg/1280px-Pagani_Huayra_Imola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pagani_Huayra_Imola_Milano_1.jpg/1280px-Pagani_Huayra_Imola_Milano_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Pagani_Huayra_Imola_Milano_2.jpg/1280px-Pagani_Huayra_Imola_Milano_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/HKM_1-64_Pagani_Imola_%284%29.jpg/1280px-HKM_1-64_Pagani_Imola_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/HKM_1-64_Pagani_Imola_%283%29.jpg/1280px-HKM_1-64_Pagani_Imola_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Pagani_Huayra_Imola_MIMO_2022.jpg/1280px-Pagani_Huayra_Imola_MIMO_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -2766,8 +2763,7 @@ export const CARS_FALLBACK = [
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/2022_Pagani_Huayra_Codalunga.jpg/960px-2022_Pagani_Huayra_Codalunga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/2022_Pagani_Huayra_Codalunga_PT01.jpg/960px-2022_Pagani_Huayra_Codalunga_PT01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Pagani_Huayra_Codalunga_-_54832013060.jpg/960px-Pagani_Huayra_Codalunga_-_54832013060.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Pagani%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0023%29.jpg/960px-Pagani%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Pagani_Huayra_Codalunga_-_54832013060.jpg/960px-Pagani_Huayra_Codalunga_-_54832013060.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3017,12 +3013,12 @@ export const CARS_FALLBACK = [
     "condition": "New Arrival",
     "isNewArrival": true,
     "description": "Modern two-seat Coachbuild roadster adorned with 1,603 hand-laid black sycamore parquet pieces and an Audemars Piguet dash clock.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2016-03-01_Geneva_Motor_Show_0921.JPG/1280px-2016-03-01_Geneva_Motor_Show_0921.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://www.thedrive.com/wp-content/uploads/2023/08/21/rolls-royce-drop-tail-31.jpg",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2016-03-01_Geneva_Motor_Show_0921.JPG/1280px-2016-03-01_Geneva_Motor_Show_0921.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/2016-03-01_Geneva_Motor_Show_0922.JPG/1280px-2016-03-01_Geneva_Motor_Show_0922.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/2016-03-01_Geneva_Motor_Show_0924.JPG/1280px-2016-03-01_Geneva_Motor_Show_0924.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2016-03-01_Geneva_Motor_Show_0968.JPG/1280px-2016-03-01_Geneva_Motor_Show_0968.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://www.thedrive.com/wp-content/uploads/2023/08/21/rolls-royce-drop-tail-31.jpg",
+      "https://www.thedrive.com/wp-content/uploads/2023/08/21/rolls-royce-drop-tail-23.jpg",
+      "https://www.thedrive.com/wp-content/uploads/2023/08/21/rolls-royce-drop-tail-21.jpg",
+      "https://www.thedrive.com/wp-content/uploads/2023/08/21/rolls-royce-drop-tail-22.jpg"
     ]
   },
   {
@@ -3290,7 +3286,7 @@ export const CARS_FALLBACK = [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/2018-03-06_Geneva_Motor_Show_2343.JPG/1280px-2018-03-06_Geneva_Motor_Show_2343.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/2018_BMW_i8_Roadster.jpg/1280px-2018_BMW_i8_Roadster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/2018_BMW_i8_Roadster_%281%29.jpg/1280px-2018_BMW_i8_Roadster_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/2018_New_York_ePrix_td_Saturday_038_-_eVillage%2C_BMW_i8.jpg/1280px-2018_New_York_ePrix_td_Saturday_038_-_eVillage%2C_BMW_i8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2018_I8_Roadster.jpg/1280px-2018_I8_Roadster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3341,8 +3337,8 @@ export const CARS_FALLBACK = [
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2025_BMW_X5_M_front.jpg/1280px-2025_BMW_X5_M_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2025_BMW_X5_M_front.jpg/1280px-2025_BMW_X5_M_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/BMW_X5_M_%28E70%29_BMW_Unfallhilfe%2C_Aufschrift_%22Servicemobil%22_2015_Mattes.jpg/1280px-BMW_X5_M_%28E70%29_BMW_Unfallhilfe%2C_Aufschrift_%22Servicemobil%22_2015_Mattes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/BMW_X5_M_F85.jpg/1280px-BMW_X5_M_F85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/BMW_X5_M_Competition_%28G05%29_front.jpg/1280px-BMW_X5_M_Competition_%28G05%29_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/BMW_X5_M_Competition_%28G05%29_rear.jpg/1280px-BMW_X5_M_Competition_%28G05%29_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/BMW_X5_M_%28G05%29_1X7A7047.jpg/1280px-BMW_X5_M_%28G05%29_1X7A7047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
@@ -3399,7 +3395,7 @@ export const CARS_FALLBACK = [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2021_Audi_e-tron_GT_RS_-_front_left.jpg/1280px-2021_Audi_e-tron_GT_RS_-_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2021_Audi_e-tron_GT_RS_-_front.jpg/1280px-2021_Audi_e-tron_GT_RS_-_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/2024_Audi_RS_e-tron_GT_DSC_9282.jpg/1280px-2024_Audi_RS_e-tron_GT_DSC_9282.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2021_Audi_e-tron_GT_RS_-_inside_of_door.jpg/1280px-2021_Audi_e-tron_GT_RS_-_inside_of_door.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/2021_Audi_e-tron_GT_RS_-_rear_left.jpg/1280px-2021_Audi_e-tron_GT_RS_-_rear_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3503,12 +3499,12 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Short-wheelbase Kevlar-bodied Group B rally legend powered by an unforgettable 5-cylinder turbo warble.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Audi_Sport_quattro_concept.jpg/1280px-Audi_Sport_quattro_concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/1984_Audi_Quattro_SportKarroserie_B%2C_300hp%2C_2100cc%2C_220kmh_p1.JPG/1280px-1984_Audi_Quattro_SportKarroserie_B%2C_300hp%2C_2100cc%2C_220kmh_p1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Audi_Sport_quattro_concept.jpg/1280px-Audi_Sport_quattro_concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Audi_Sport_quattro_concept_Heck_rechts.jpg/1280px-Audi_Sport_quattro_concept_Heck_rechts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Audi_Sport_quattro_concept_Seitenansicht.jpg/1280px-Audi_Sport_quattro_concept_Seitenansicht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Audi_Sport_quattro_concept_Heck_links.jpg/1280px-Audi_Sport_quattro_concept_Heck_links.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/1984_Audi_Quattro_SportKarroserie_B%2C_300hp%2C_2100cc%2C_220kmh_p1.JPG/1280px-1984_Audi_Quattro_SportKarroserie_B%2C_300hp%2C_2100cc%2C_220kmh_p1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/1984_Audi_Quattro_SportKarroserie_B%2C_300hp%2C_2100cc%2C_220kmh_p2.JPG/1280px-1984_Audi_Quattro_SportKarroserie_B%2C_300hp%2C_2100cc%2C_220kmh_p2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Audi_Sport_Quattro.jpg/1280px-Audi_Sport_Quattro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Audi_Sport_Quattro_%2835695195083%29.jpg/1280px-Audi_Sport_Quattro_%2835695195083%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3531,12 +3527,12 @@ export const CARS_FALLBACK = [
     "condition": "New Arrival",
     "isNewArrival": true,
     "description": "Equipped with RS Torque Splitter drift mode and the iconic 1-2-4-5-3 firing order of Audi’s five-cylinder powerhouse.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Audi_RS_3_%282023%29_%2854863055912%29.jpg/1280px-Audi_RS_3_%282023%29_%2854863055912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Audi_RS3_8Y_Sedan_1X7A0309.jpg/1280px-Audi_RS3_8Y_Sedan_1X7A0309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Audi_RS_3_%282023%29_%2854863055912%29.jpg/1280px-Audi_RS_3_%282023%29_%2854863055912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Audi_RS_3_%282023%29_%2854864155108%29.jpg/1280px-Audi_RS_3_%282023%29_%2854864155108%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Audi_RS_3_Sportback_%282025%29_%2854723804575%29.jpg/1280px-Audi_RS_3_Sportback_%282025%29_%2854723804575%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Audi_RS3_Sportback_%2855183920068%29.jpg/1280px-Audi_RS3_Sportback_%2855183920068%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Audi_RS3_8Y_Sedan_1X7A0309.jpg/1280px-Audi_RS3_8Y_Sedan_1X7A0309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Audi_RS3_8Y_Sedan_1X7A6001.jpg/1280px-Audi_RS3_8Y_Sedan_1X7A6001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Audi_RS3_8Y_Sedan_1X7A6003.jpg/1280px-Audi_RS3_8Y_Sedan_1X7A6003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Audi_RS3_8Y_Sedan_1X7A6483.jpg/1280px-Audi_RS3_8Y_Sedan_1X7A6483.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3609,12 +3605,12 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "Nardo Grey farewell edition of the pocket-rocket TT RS fitted with a wind-tunnel-honed carbon Aerokit.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Audi_TT_RS_Roadster.JPG/1280px-Audi_TT_RS_Roadster.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2019_Audi_TT_RS_with_Technical_Specification_front_NYIAS_2019.jpg/1280px-2019_Audi_TT_RS_with_Technical_Specification_front_NYIAS_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Audi_TT_RS_Roadster.JPG/1280px-Audi_TT_RS_Roadster.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2013_Audi_TT_RS_%288404407670%29.jpg/1280px-2013_Audi_TT_RS_%288404407670%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2011_Audi_TT_RS_%285466142886%29.jpg/1280px-2011_Audi_TT_RS_%285466142886%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Audi_TT_RS_%285482817483%29.jpg/1280px-Audi_TT_RS_%285482817483%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/2019_Audi_TT_RS_with_Technical_Specification_front_NYIAS_2019.jpg/1280px-2019_Audi_TT_RS_with_Technical_Specification_front_NYIAS_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/2019_Audi_TT_RS_with_Technical_Specification_rear_NYIAS_2019.jpg/1280px-2019_Audi_TT_RS_with_Technical_Specification_rear_NYIAS_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2020_Audi_TTRS_Audi_Sport_Edition.jpg/1280px-2020_Audi_TTRS_Audi_Sport_Edition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/2018_Audi_TT_RS_Coupe.jpg/1280px-2018_Audi_TT_RS_Coupe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3665,11 +3661,11 @@ export const CARS_FALLBACK = [
     "condition": "Collector Edition",
     "isNewArrival": false,
     "description": "The ultimate swansong to the R8 V10 pairs rear-wheel drive, 7-stage Torque Rear mode, and a swan-neck carbon wing.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Audi_R8_GT3.jpg/1280px-Audi_R8_GT3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/2023_Audi_R8_GT_4.jpg/1280px-2023_Audi_R8_GT_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Audi_R8_GT3.jpg/1280px-Audi_R8_GT3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Audi_R8_GT3_1.jpg/1280px-Audi_R8_GT3_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Audi_R8_GT3_2.jpg/1280px-Audi_R8_GT3_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/2023_Audi_R8_GT_4.jpg/1280px-2023_Audi_R8_GT_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/White_Audi_R8_GT_SCD_24.jpg/1280px-White_Audi_R8_GT_SCD_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/White_Audi_R8_GT_Rear_SCD_24.jpg/1280px-White_Audi_R8_GT_Rear_SCD_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3696,8 +3692,8 @@ export const CARS_FALLBACK = [
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_frontview_of_Nissan_GT-R_NISMO_Mid-year_2020.jpg/1280px-The_frontview_of_Nissan_GT-R_NISMO_Mid-year_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Nissan_GT-R_Nismo_%28R35%29%2C_2022%2C_front.jpg/1280px-Nissan_GT-R_Nismo_%28R35%29%2C_2022%2C_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nissan_GT-R_LM_Nismo_Front_Quarter.webp/1280px-Nissan_GT-R_LM_Nismo_Front_Quarter.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Nissan_GT-R_Nismo%2C_GIMS_2014_%28Ank_Kumar%2C_Infosys%29_02.jpg/1280px-Nissan_GT-R_Nismo%2C_GIMS_2014_%28Ank_Kumar%2C_Infosys%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Nissan_GT-R_Nismo_%28R35%29%2C_2022%2C_rear.jpg/1280px-Nissan_GT-R_Nismo_%28R35%29%2C_2022%2C_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Nissan_GT-R_NISMO_Special_Edition_%284BA-R35%29_front.jpg/1280px-Nissan_GT-R_NISMO_Special_Edition_%284BA-R35%29_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {
@@ -3752,7 +3748,7 @@ export const CARS_FALLBACK = [
     "images": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Nissan_SKYLINE_GT-R_%28R34%29.jpg/960px-Nissan_SKYLINE_GT-R_%28R34%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Nissan_Skyline_GT-R_V-spec%2C_BAS_24%2C_Brussels_%28P1170369-RR%29.jpg/960px-Nissan_Skyline_GT-R_V-spec%2C_BAS_24%2C_Brussels_%28P1170369-RR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/INNO64_Nissan_Skyline_GT-R_R34_Millenium_Jade.jpg/960px-INNO64_Nissan_Skyline_GT-R_R34_Millenium_Jade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Nissan_SKYLINE_GT-R_%28BNR34%29.jpg/1280px-Nissan_SKYLINE_GT-R_%28BNR34%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/1999_Nissan_Skyline_GT-R.jpg/960px-1999_Nissan_Skyline_GT-R.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
@@ -3885,12 +3881,12 @@ export const CARS_FALLBACK = [
     "condition": "Certified",
     "isNewArrival": false,
     "description": "Analog hydraulic steering, forged RAYS wheels, Recaro sport seats, and crisp rev-matching V6 thrills.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Osaka_Auto_Messe_2014_%28125%29_WORK_-_Nissan_FAIRLADY_Z_%28Z34%29.JPG/1280px-Osaka_Auto_Messe_2014_%28125%29_WORK_-_Nissan_FAIRLADY_Z_%28Z34%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Nissan_CBA-Z34_Fairlady_Z_NISMO_%2823100110224%29.jpg/1280px-Nissan_CBA-Z34_Fairlady_Z_NISMO_%2823100110224%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "images": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Osaka_Auto_Messe_2014_%28125%29_WORK_-_Nissan_FAIRLADY_Z_%28Z34%29.JPG/1280px-Osaka_Auto_Messe_2014_%28125%29_WORK_-_Nissan_FAIRLADY_Z_%28Z34%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Osaka_Auto_Messe_2017_%28149%29_-_MJK_370Z_STANCE_STYLE_NISMO%C3%97AIMGAIN.jpg/1280px-Osaka_Auto_Messe_2017_%28149%29_-_MJK_370Z_STANCE_STYLE_NISMO%C3%97AIMGAIN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Osaka_Auto_Messe_2017_%28148%29_-_MJK_370Z_STANCE_STYLE_NISMO%C3%97AIMGAIN.jpg/1280px-Osaka_Auto_Messe_2017_%28148%29_-_MJK_370Z_STANCE_STYLE_NISMO%C3%97AIMGAIN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Nissan_CBA-Z34_Fairlady_Z_NISMO_%2823100110224%29.jpg/1280px-Nissan_CBA-Z34_Fairlady_Z_NISMO_%2823100110224%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Nissan_CBA-Z34_Fairlady_Z_NISMO_%2823100110224%29.jpg/1280px-Nissan_CBA-Z34_Fairlady_Z_NISMO_%2823100110224%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nissan_370Z_Nismo_2015_%2824060669894%29.jpg/1280px-Nissan_370Z_Nismo_2015_%2824060669894%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Nissan_370Z_NISMO_%2845481679802%29.jpg/1280px-Nissan_370Z_NISMO_%2845481679802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Nissan_370Z_Nismo_%2849014731402%29.jpg/1280px-Nissan_370Z_Nismo_%2849014731402%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ]
   },
   {

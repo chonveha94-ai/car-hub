@@ -51,6 +51,7 @@ export function ExploreNewCarView({ cars, onSelectCar, onBuy, onAddMore }) {
           <CarImage
             car={{ ...spotlight, image: activeImg }}
             className="explore-hero-img"
+            eager
           />
           <div className="explore-hero-badge">
             <Sparkles size={13} />
