@@ -2810,3 +2810,394 @@ body,
     gap: 8px;
   }
 }
+
+
+/* ==========================================
+   4. AUTOMOTIVE SHOWCASE MODAL UPGRADE
+   ========================================== */
+.showcase-modal {
+  max-width: 880px;
+}
+
+.showcase-top-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.showcase-brand-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(9, 11, 15, 0.78);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.showcase-hero {
+  position: relative;
+}
+
+.showcase-media-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: showcaseFadeIn 0.24s ease-out;
+}
+
+.showcase-hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 11, 15, 0.34) 0%,
+    rgba(9, 11, 15, 0) 30%,
+    rgba(9, 11, 15, 0) 62%,
+    rgba(9, 11, 15, 0.78) 100%
+  );
+}
+
+.showcase-callouts {
+  position: absolute;
+  left: 14px;
+  right: 88px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.showcase-callout-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(9, 11, 15, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  max-width: 100%;
+}
+
+.showcase-callout-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.showcase-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.showcase-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.showcase-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.showcase-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.showcase-tag.accent {
+  background: var(--accent-soft);
+  border-color: rgba(225, 29, 72, 0.35);
+  color: var(--accent);
+}
+
+.showcase-tag.gold {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--gold);
+}
+
+.showcase-title {
+  margin: 0;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.showcase-price-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.showcase-price-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.showcase-price {
+  color: var(--gold);
+}
+
+/* Interactive Showcase Tabs */
+.showcase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.showcase-tab-btn {
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.showcase-tab-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.showcase-tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--accent-soft);
+}
+
+.showcase-tab-btn.gold {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--gold);
+}
+
+.showcase-tab-btn.gold.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #090b0f;
+}
+
+.showcase-tab-panel {
+  animation: showcaseFadeIn 0.22s ease-out;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.showcase-desc {
+  margin: 0 0 14px 0;
+}
+
+.showcase-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.showcase-stat-card .spec-value {
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+/* Performance Tab Bars */
+.showcase-perf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.showcase-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.showcase-bar-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.showcase-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.showcase-bar-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.showcase-bar-head strong {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.showcase-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.showcase-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-bar-fill.gold {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.showcase-bar-fill.red {
+  background: linear-gradient(90deg, #b91c1c, #f43f5e);
+}
+
+/* Interior & Highlights Tab */
+.showcase-highlights-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.showcase-highlights-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.showcase-highlight-chip {
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.showcase-actions {
+  padding-top: 4px;
+}
+
+@keyframes showcaseFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Phone Safeguards (360px - 430px) */
+@media (max-width: 768px) {
+  .showcase-price-box {
+    text-align: left;
+  }
+
+  .showcase-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .showcase-bars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-callouts {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 5px;
+  }
+
+  .showcase-callout-pill {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+
+  .showcase-brand-chip {
+    font-size: 0.66rem;
+    padding: 5px 9px;
+  }
+
+  .showcase-tab-btn {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+  }
+
+  .showcase-highlight-chip {
+    font-size: 0.76rem;
+    padding: 6px 9px;
+  }
+}
+
+@media (max-width: 430px) {
+  .gallery-counter {
+    top: 54px;
+    bottom: auto;
+    right: 10px;
+  }
+
+  .showcase-callout-pill:nth-child(3) {
+    display: none;
+  }
+}
