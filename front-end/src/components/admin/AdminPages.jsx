@@ -96,8 +96,7 @@ export function AdminPages() {
 
         <button
           type="button"
-          className="btn-primary"
-          style={{ width: 'auto', padding: '10px 18px' }}
+          className="btn-primary admin-header-cta"
           onClick={openNew}
         >
           <Plus size={17} />
@@ -141,7 +140,7 @@ export function AdminPages() {
                 {page.content}
               </p>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, paddingTop: 10, borderTop: '1px solid var(--border-subtle)' }}>
+              <div className="admin-row-actions" style={{ paddingTop: 10, borderTop: '1px solid var(--border-subtle)' }}>
                 <button
                   type="button"
                   className="btn-secondary"
@@ -168,9 +167,9 @@ export function AdminPages() {
 
       {modalOpen && (
         <div className="modal-overlay" onClick={() => setModalOpen(false)}>
-          <div className="modal-card" style={{ maxWidth: 620, padding: 22 }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: '1.3rem' }}>
+          <div className="modal-card admin-form-modal" style={{ maxWidth: 620 }} onClick={(e) => e.stopPropagation()}>
+            <div className="admin-modal-header">
+              <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem' }}>
                 {editingId ? 'Edit Info Page' : 'Create New Info Page'}
               </h3>
               <button
@@ -178,12 +177,13 @@ export function AdminPages() {
                 className="action-icon-btn"
                 style={{ padding: '0 8px', height: 34 }}
                 onClick={() => setModalOpen(false)}
+                aria-label="Close modal"
               >
                 <X size={17} />
               </button>
             </div>
 
-            <form onSubmit={handleSave}>
+            <form onSubmit={handleSave} className="admin-modal-form">
               <div className="form-grid-2">
                 <div className="field-group">
                   <label className="field-label">Page Title</label>
@@ -240,7 +240,7 @@ export function AdminPages() {
                 Publish immediately on storefront
               </label>
 
-              <div className="detail-actions">
+              <div className="admin-form-actions">
                 <button type="button" className="btn-secondary" onClick={() => setModalOpen(false)}>
                   Cancel
                 </button>

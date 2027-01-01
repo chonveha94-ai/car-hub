@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { X, FileText } from 'lucide-react';
 import { api } from './api';
@@ -12,6 +12,12 @@ import { PaymentView } from './components/PaymentView';
 import { SellCarView } from './components/SellCarView';
 import { ExploreNewCarView } from './components/ExploreNewCarView';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { CustomBackgroundLayer } from './components/CustomBackgroundLayer';
+import {
+  loadCustomBackground,
+  saveCustomBackground,
+  clearCustomBackground
+} from './utils/backgroundStorage';
 
 const FALLBACK_BRANDS = [
   'All',
@@ -36,6 +42,8 @@ export default function App() {
   const [checkingSession, setCheckingSession] = useState(true);
 
   const [theme, setTheme] = useState(() => localStorage.getItem('carhub_theme') || 'dark');
+  const [customBg, setCustomBg] = useState(null); // { url, mediaType, fileName, size }
+  const activeBgUrlRef = useRef(null);
 
   const [brands, setBrands] = useState(FALLBACK_BRANDS);
   const [selectedBrand, setSelectedBrand] = useState('All');
@@ -60,6 +68,67 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('carhub_theme', theme);
   }, [theme]);
+
+  // Sync custom background attribute for translucent glass readability
+  useEffect(() => {
+    document.documentElement.setAttribute('data-has-custom-bg', customBg?.url ? 'true' : 'false');
+  }, [customBg]);
+
+  // Restore saved custom image/video background from IndexedDB on mount
+  useEffect(() => {
+    let mounted = true;
+    loadCustomBackground().then((loaded) => {
+      if (!mounted) {
+        if (loaded?.url) URL.revokeObjectURL(loaded.url);
+        return;
+      }
+      if (loaded?.url) {
+        activeBgUrlRef.current = loaded.url;
+        setCustomBg(loaded);
+      }
+    });
+    return () => {
+      mounted = false;
+      if (activeBgUrlRef.current) {
+        URL.revokeObjectURL(activeBgUrlRef.current);
+        activeBgUrlRef.current = null;
+      }
+    };
+  }, []);
+
+  async function handleApplyAppearance({ theme: nextTheme, bgAction, file }) {
+    if (nextTheme) {
+      setTheme(nextTheme);
+    }
+
+    if (bgAction === 'reset') {
+      await clearCustomBackground();
+      if (activeBgUrlRef.current) {
+        URL.revokeObjectURL(activeBgUrlRef.current);
+        activeBgUrlRef.current = null;
+      }
+      setCustomBg(null);
+      return { ok: true };
+    }
+
+    if (bgAction === 'custom' && file) {
+      const saveResult = await saveCustomBackground(file);
+      const nextUrl = URL.createObjectURL(file);
+      if (activeBgUrlRef.current) {
+        URL.revokeObjectURL(activeBgUrlRef.current);
+      }
+      activeBgUrlRef.current = nextUrl;
+      setCustomBg({
+        url: nextUrl,
+        mediaType: saveResult.mediaType,
+        fileName: saveResult.fileName,
+        size: saveResult.size
+      });
+      return saveResult;
+    }
+
+    return { ok: true };
+  }
 
   // Restore session on mount
   useEffect(() => {
@@ -189,16 +258,24 @@ export default function App() {
 
   if (checkingSession) {
     return (
-      <div className="auth-page">
-        <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-          Loading CAR-HUB...
+      <>
+        <CustomBackgroundLayer background={customBg} />
+        <div className="auth-page">
+          <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+            Loading CAR-HUB...
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   if (!user) {
-    return <AuthScreen onLoginSuccess={handleLoginSuccess} theme={theme} />;
+    return (
+      <>
+        <CustomBackgroundLayer background={customBg} />
+        <AuthScreen onLoginSuccess={handleLoginSuccess} theme={theme} />
+      </>
+    );
   }
 
   const storefrontView = (
@@ -343,7 +420,8 @@ export default function App() {
         user={user}
         onLogout={handleLogout}
         activeTheme={theme}
-        onApplyTheme={(newTheme) => setTheme(newTheme)}
+        activeBg={customBg}
+        onApplyAppearance={handleApplyAppearance}
         onOpenAdmin={() => navigate('/admin')}
       />
 
@@ -384,28 +462,31 @@ export default function App() {
   );
 
   return (
-    <Routes>
-      <Route
-        path="/admin/*"
-        element={
-          user.role === 'admin' ? (
-            <AdminDashboard
-              user={user}
-              theme={theme}
-              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              onViewStorefront={() => {
-                fetchCars();
-                api.getPages().then((res) => setInfoPages(res.pages || [])).catch(() => {});
-                navigate('/');
-              }}
-              onLogout={handleLogout}
-            />
-          ) : (
-            <Navigate to="/" replace />
-          )
-        }
-      />
-      <Route path="*" element={storefrontView} />
-    </Routes>
+    <>
+      <CustomBackgroundLayer background={customBg} />
+      <Routes>
+        <Route
+          path="/admin/*"
+          element={
+            user.role === 'admin' ? (
+              <AdminDashboard
+                user={user}
+                theme={theme}
+                onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                onViewStorefront={() => {
+                  fetchCars();
+                  api.getPages().then((res) => setInfoPages(res.pages || [])).catch(() => {});
+                  navigate('/');
+                }}
+                onLogout={handleLogout}
+              />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route path="*" element={storefrontView} />
+      </Routes>
+    </>
   );
 }

@@ -390,7 +390,7 @@ export function AdminOverview() {
                   <YAxis
                     type="category"
                     dataKey="carName"
-                    width={150}
+                    width={118}
                     stroke="var(--text-secondary)"
                     fontSize={11}
                   />

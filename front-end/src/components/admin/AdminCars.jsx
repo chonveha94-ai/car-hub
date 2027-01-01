@@ -140,8 +140,7 @@ export function AdminCars() {
 
         <button
           type="button"
-          className="btn-primary"
-          style={{ width: 'auto', padding: '10px 18px' }}
+          className="btn-primary admin-header-cta"
           onClick={openAddModal}
         >
           <Plus size={17} />
@@ -153,7 +152,7 @@ export function AdminCars() {
 
       <div className="admin-panel">
         <div className="admin-table-toolbar">
-          <div className="search-input-wrap" style={{ maxWidth: 340 }}>
+          <div className="search-input-wrap admin-search-wrap">
             <Search size={16} className="search-input-icon" />
             <input
               type="text"
@@ -165,8 +164,7 @@ export function AdminCars() {
           </div>
 
           <select
-            className="field-input admin-compact-input"
-            style={{ width: 'auto', minWidth: 160 }}
+            className="field-input admin-compact-input admin-brand-select"
             value={brandFilter}
             onChange={(e) => setBrandFilter(e.target.value)}
           >
@@ -219,7 +217,7 @@ export function AdminCars() {
                     </td>
                     <td>{car.category || 'Supercar'}</td>
                     <td>
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
+                      <div className="admin-row-actions">
                         <button
                           type="button"
                           className="btn-secondary"
@@ -251,9 +249,9 @@ export function AdminCars() {
       {/* Add / Edit Car Modal */}
       {modalOpen && (
         <div className="modal-overlay" onClick={() => setModalOpen(false)}>
-          <div className="modal-card" style={{ maxWidth: 680, padding: 22 }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: '1.3rem' }}>
+          <div className="modal-card admin-form-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="admin-modal-header">
+              <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem' }}>
                 {editingId ? 'Edit Vehicle' : 'Add New Vehicle'}
               </h3>
               <button
@@ -261,12 +259,13 @@ export function AdminCars() {
                 className="action-icon-btn"
                 style={{ padding: '0 8px', height: 34 }}
                 onClick={() => setModalOpen(false)}
+                aria-label="Close modal"
               >
                 <X size={17} />
               </button>
             </div>
 
-            <form onSubmit={handleSave}>
+            <form onSubmit={handleSave} className="admin-modal-form">
               <div className="form-grid-2">
                 <div className="field-group">
                   <label className="field-label">Brand</label>
@@ -390,7 +389,7 @@ export function AdminCars() {
                 Feature in &ldquo;Explore New Car&rdquo; spotlight
               </label>
 
-              <div className="detail-actions">
+              <div className="admin-form-actions">
                 <button type="button" className="btn-secondary" onClick={() => setModalOpen(false)}>
                   Cancel
                 </button>

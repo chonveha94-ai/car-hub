@@ -1,12 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { X, Plus, ShoppingBag, ChevronLeft, ChevronRight, Images } from 'lucide-react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { X, Plus, ShoppingBag, ChevronLeft, ChevronRight, Images, Box, RotateCw } from 'lucide-react';
 import { CarImage } from './CarImage';
+
+// Lazy-load the 3D viewer chunk ONLY when a user opens 3D View inside the modal
+const Car3DViewer = lazy(() => import('./Car3DViewer'));
 
 export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [viewMode, setViewMode] = useState('photo'); // 'photo' | '3d'
 
   useEffect(() => {
     setPhotoIndex(0);
+    setViewMode('photo');
   }, [car?.id]);
 
   if (!car) return null;
@@ -47,37 +52,78 @@ export function CarDetailModal({ car, onClose, onBuy, onAddMore }) {
           <X size={18} />
         </button>
 
-        {/* Interactive Multi-Photo Gallery */}
+        {/* Hero Stage: Photo View or Lazy-Loaded 3D Car Viewer */}
         <div className="detail-hero" style={{ position: 'relative' }}>
-          <CarImage car={{ ...car, image: activePhoto }} />
+          {/* Photo View / 3D View Toggle */}
+          <div className="view-mode-toggle" role="tablist" aria-label="Vehicle inspection mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'photo'}
+              className={`view-mode-btn ${viewMode === 'photo' ? 'active' : ''}`}
+              onClick={() => setViewMode('photo')}
+            >
+              <Images size={14} />
+              <span>Photo View</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === '3d'}
+              className={`view-mode-btn ${viewMode === '3d' ? 'active' : ''}`}
+              onClick={() => setViewMode('3d')}
+            >
+              <Box size={14} />
+              <span>3D View</span>
+            </button>
+          </div>
 
-          {photos.length > 1 && (
+          {viewMode === '3d' ? (
+            <Suspense
+              fallback={
+                <div className="viewer-3d-stage">
+                  <div className="viewer-3d-loading">
+                    <RotateCw size={24} className="spin" color="var(--gold)" />
+                    <span>Initializing 3D Viewer...</span>
+                  </div>
+                </div>
+              }
+            >
+              <Car3DViewer car={car} onSwitchToPhoto={() => setViewMode('photo')} />
+            </Suspense>
+          ) : (
             <>
-              <button
-                type="button"
-                className="gallery-nav-btn left"
-                onClick={prevPhoto}
-                aria-label="Previous photo"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                type="button"
-                className="gallery-nav-btn right"
-                onClick={nextPhoto}
-                aria-label="Next photo"
-              >
-                <ChevronRight size={20} />
-              </button>
-              <div className="gallery-counter">
-                <Images size={13} />
-                {photoIndex + 1} / {photos.length}
-              </div>
+              <CarImage car={{ ...car, image: activePhoto }} />
+
+              {photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="gallery-nav-btn left"
+                    onClick={prevPhoto}
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    type="button"
+                    className="gallery-nav-btn right"
+                    onClick={nextPhoto}
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                  <div className="gallery-counter">
+                    <Images size={13} />
+                    {photoIndex + 1} / {photos.length}
+                  </div>
+                </>
+              )}
             </>
           )}
         </div>
 
-        {photos.length > 1 && (
+        {viewMode === 'photo' && photos.length > 1 && (
           <div className="gallery-strip no-scrollbar">
             {photos.map((url, idx) => (
               <button
